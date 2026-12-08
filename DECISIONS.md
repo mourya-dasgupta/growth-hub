@@ -4,6 +4,10 @@ Newest first. Each entry says what was decided, why, and how to undo it. Dates a
 
 **Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
 
+## 8 Dec 2026: Settings explains the scoring
+
+49. **Settings → Scoring is now the first card**, and it explains each rule in the owner's current habit names ("Gym, Run or Football ticked", "FDE + HexaHang + Other (archived) add up to 3 hrs or more"). It flags archived habits that a rule still counts, and lists the habits on Today that don't score. It only describes the rules: whether a rule is met is still decided by Postgres (rule 3). *Undo:* `src/lib/rules.ts` and `Scoring` in `src/screens/Settings.tsx`.
+
 ## 8 Dec 2026: second round of habit changes (owner's request)
 
 46. **A second one-time step, applied by the app like the first** (`planHabitLayoutB` in `src/lib/habitLayout.ts`; adding Quads marks it done). It archives Nap, Workout (min) and Other (hrs); brings back the Productivity rating (Evening, after Stress) and Post-meal walk (Nutrition, with the good ticks); and adds **Core** and **Quads** as Training ticks, which also reveal "Worked on". How the request was read: "today's workout" is the Workout (min) box that appears when a training is ticked (not Terrace workout, which the owner had just asked to keep); "post-meal work" is Post-meal walk; "productivity" in Evening is the existing 1–5 Productivity rating. *Undo:* ask Claude to unarchive or archive.

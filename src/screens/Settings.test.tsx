@@ -38,4 +38,14 @@ describe('Settings', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Archive Woke at' }));
     expect(api.updateHabit).toHaveBeenCalledWith(HABITS.find((h) => h.key === 'wake_time')!.id, { archived: true });
   });
+
+  it('explains each scoring rule in current habit names, and lists what does not score', () => {
+    setup();
+    const scoring = screen.getByRole('region', { name: 'Scoring' });
+    expect(within(scoring).getByText('Woke at 08:00 or earlier')).toBeInTheDocument();
+    // The test fixtures have no Football habit, so its key shows instead.
+    expect(within(scoring).getByText('Gym, Running or football ticked')).toBeInTheDocument();
+    expect(within(scoring).getByText('“Knees” chosen in Worked on')).toBeInTheDocument();
+    expect(within(scoring).getByText(/Don’t score:/).parentElement).toHaveTextContent('Slept at');
+  });
 });

@@ -5,6 +5,7 @@ import { groupSections, reorder } from '../lib/habits';
 import { formatPoints, rulesOn } from '../lib/meter';
 import { ADDABLE_TYPES, buildHabit, EMPTY_FORM, type HabitForm } from '../lib/newHabit';
 import { getStore, useApp } from '../lib/store';
+import { describeRule, unscoredHabits } from '../lib/rules';
 import { sectionTheme } from '../lib/theme';
 import { versionLine } from '../lib/version';
 import { SyncChip } from '../components/SyncChip';
@@ -28,9 +29,9 @@ export function Settings({ today, updateChip }: { today: string; updateChip?: Re
         <h1 className="page-title">Settings</h1>
         <SyncChip />
       </div>
+      <Scoring today={today} />
       <HabitsEditor habits={s.habits} />
       <AddHabit habits={s.habits} />
-      <Scoring today={today} />
       <section className="set-card" aria-labelledby="account-h">
         <h2 id="account-h">Account</h2>
         <p className="note">Signed in as {s.email}</p>
@@ -357,25 +358,39 @@ function Scoring({ today }: { today: string }) {
   const s = useApp();
   const rules = rulesOn(s.rules, today).sort((a, b) => a.meter_slot - b.meter_slot || a.label.localeCompare(b.label));
   const slots = [...new Set(rules.map((r) => r.meter_slot))];
+  const unscored = unscoredHabits(s.habits, rules);
   return (
     <section className="set-card" aria-labelledby="scoring-h">
       <h2 id="scoring-h">Scoring</h2>
-      <div>
+      <p className="note">The day’s score out of 10, worked out by the database. Each number is one segment of the meter.</p>
+      <ol className="rules">
         {slots.map((slot) => (
-          <div className="rule-slot" key={slot}>
-            <span className="n">{slot}</span>
-            <span>
+          <li className="rule-slot" key={slot}>
+            <span className="n mono">{slot}</span>
+            <span className="rule-list">
               {rules
                 .filter((r) => r.meter_slot === slot)
-                .map((r) => `${r.label} ${formatPoints(r.points)}`)
-                .join(' · ')}
+                .map((r) => (
+                  <span className="rule" key={r.id}>
+                    <span className="rule-head">
+                      <span className="rule-label">{r.label}</span>
+                      <span className="rule-pts mono">{formatPoints(r.points)}</span>
+                    </span>
+                    <span className="rule-desc">{describeRule(r, s.habits)}</span>
+                  </span>
+                ))}
             </span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
+      {unscored.length > 0 && (
+        <p className="note">
+          <strong>Don’t score:</strong> {unscored.map((h) => h.label).join(', ')}.
+        </p>
+      )}
       <p className="note">
-        To change scoring, ask Claude — for example, ‘move the wake target to 7:30 from tomorrow’. Past days keep the score
-        they earned.
+        To change scoring, ask Claude — for example, ‘count HIIT as training from tomorrow’. Past days keep the score they
+        earned.
       </p>
     </section>
   );
