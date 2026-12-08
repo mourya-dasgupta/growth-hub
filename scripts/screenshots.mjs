@@ -19,7 +19,7 @@ const cfg = JSON.parse(readFileSync(`${root}config/supabase.public.json`, 'utf8'
 const ref = new URL(cfg.url).hostname.split('.')[0];
 const USER = { id: '00000000-0000-4000-8000-0000000000f1', email: 'owner@example.test' };
 
-const server = spawn('npx', ['vite', 'preview', '--port', '4319', '--strictPort'], { cwd: root, stdio: 'ignore' });
+const server = spawn('npx', ['vite', 'preview', '--port', '4319', '--strictPort'], { cwd: root, stdio: 'ignore', detached: true });
 await new Promise((r) => setTimeout(r, 2500));
 
 const days = new Map(fx.days.map((d) => [d.log_date, d]));
@@ -96,10 +96,18 @@ try {
   await shoot('today-unlogged', { act: async (p) => { for (let i = 0; i < 4; i++) await p.getByRole('button', { name: 'Previous day' }).click(); } });
   await shoot('history', { act: (p) => p.getByRole('button', { name: 'History' }).click() });
   await shoot('settings', { act: (p) => p.getByRole('button', { name: 'Settings' }).click() });
+  await shoot('settings-add-habit', {
+    act: async (p) => {
+      await p.getByRole('button', { name: 'Settings' }).click();
+      await p.getByLabel('Name', { exact: true }).fill('Cold shower');
+      await p.getByRole('heading', { name: 'Add habit' }).scrollIntoViewIfNeeded();
+      await p.mouse.wheel(0, 300);
+    },
+  });
   await shoot('sign-in', { signedIn: false });
   await shoot('today-mac', { width: 1280, height: 800 });
 } finally {
   await browser.close();
-  server.kill();
+  process.kill(-server.pid);
 }
 console.log(`Screenshots in ${out}`);
