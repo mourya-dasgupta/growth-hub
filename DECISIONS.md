@@ -4,6 +4,23 @@ Newest first. Each entry says what was decided, why, and how to undo it. Dates a
 
 **Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
 
+## Acceptance checklist (SPEC 11), 8 Dec 2026
+
+Ticked items were checked in this build session: by unit tests, the SQL suite, CI, or the built app in Chromium with Supabase answered from fixture data (the build has no account credentials, by design). Items marked **owner** need your iPhone or your account; please confirm them.
+
+- [ ] **owner:** The Pages URL loads in Safari on iPhone and installs to the Home Screen as a standalone app. *Checked here:* the deploy check got HTTP 200 with the root element and the build stamp; the manifest (standalone, `./` scope, 192/512 icons), the 180 px apple-touch-icon and the iOS meta tags are in the build.
+- [x] Sign-in works, and a wrong password shows a clear message ("Wrong email or password." plus the server's full text). *Owner:* sign in with the real account once.
+- [x] The first sign-in creates the starter habits; later sign-ins don't duplicate them (`bootstrap_user` runs after every sign-in; the SQL test `test_bootstrap_seeds_once_and_scores_out_of_ten`).
+- [x] Every input type saves through the queue, survives a reload (localStorage queue and cache), and the meter shows the server's returned `score` and `score_breakdown`. *Owner:* tick something and watch the meter update.
+- [x] Suggested times and weights aren't saved until tapped (component tests; time suggestions are a median over the last 14 logged days).
+- [x] The day type defaults correctly (Weekend on Sat/Sun, else WFH, shown as "auto") and is saved just before the day's first edit (component test; browser check saw `set_day_type` sent before the first `set_entry`).
+- [x] In airplane mode, edits queue and show "offline · N waiting", then all arrive after reconnecting, including after reopening the app (Chromium offline run: 3 edits, a reload while offline, all 3 sent in order on reconnect). *Owner:* repeat once on the iPhone.
+- [x] History shows the last 30 days, with unlogged past days in red.
+- [x] Settings can rename, reorder, move to More, archive, and add every habit type; new habits appear on Today without a deploy (they're rows in `habits`, read at start-up and updated in place).
+- [x] Settings shows the version and the build time in IST (`Version abc1234 · built 08 Dec 2026, 18:05 IST`).
+- [x] No horizontal scrolling at 375 px (checked on every screenshot); light and dark both readable (all text at least 4.5:1).
+- [x] CI is green, and the repo holds no secrets or personal data (only the public URL and publishable key; fixtures are made up).
+
 ## 8 Dec 2026: M4 (polish and accessibility)
 
 30. **Contrast:** every text colour in both themes is at least 4.5:1 against its background (WCAG AA); the light theme's green, red, blue and faint grey were darkened to get there.

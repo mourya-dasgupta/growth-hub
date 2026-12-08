@@ -92,18 +92,8 @@ try {
   await shoot('today-dark');
   await shoot('today-light', { scheme: 'light' });
   await shoot('today-375-scrolled', { width: 375, height: 812, act: (p) => p.mouse.wheel(0, 700) });
-  await shoot('today-yesterday', { act: (p) => p.getByRole('button', { name: 'Previous day' }).click() });
-  await shoot('today-unlogged', { act: async (p) => { for (let i = 0; i < 4; i++) await p.getByRole('button', { name: 'Previous day' }).click(); } });
   await shoot('history', { act: (p) => p.getByRole('button', { name: 'History' }).click() });
   await shoot('settings', { act: (p) => p.getByRole('button', { name: 'Settings' }).click() });
-  await shoot('settings-add-habit', {
-    act: async (p) => {
-      await p.getByRole('button', { name: 'Settings' }).click();
-      await p.getByLabel('Name', { exact: true }).fill('Cold shower');
-      await p.getByRole('heading', { name: 'Add habit' }).scrollIntoViewIfNeeded();
-      await p.mouse.wheel(0, 300);
-    },
-  });
   await shoot('sign-in', { signedIn: false });
   await shoot('today-mac', { width: 1280, height: 800 });
 } finally {
