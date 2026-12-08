@@ -4,6 +4,10 @@ Newest first. Each entry says what was decided, why, and how to undo it. Dates a
 
 **Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
 
+## 8 Dec 2026: sign-in help after "invalid credentials"
+
+34. **The owner's first sign-in failed with "Invalid login credentials".** Supabase gives that only when no user in the project matches the email and password; a bad key or an unconfirmed user gives a different message, so the app was reaching the right project. Build sessions can't see the project's users (rule 2), so the sign-in screen now names the project it signs in to, has a Show password toggle, turns off autocorrect on both fields, and under that error explains the usual causes (a typo, a user in another project, or an invited user who has no password yet). *Undo:* `src/screens/SignIn.tsx`.
+
 ## Acceptance checklist (SPEC 11), 8 Dec 2026
 
 Ticked items were checked in this build session: by unit tests, the SQL suite, CI, or the built app in Chromium with Supabase answered from fixture data (the build has no account credentials, by design). Items marked **owner** need your iPhone or your account; please confirm them.

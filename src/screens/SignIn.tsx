@@ -1,10 +1,26 @@
 import { useState, type FormEvent } from 'react';
+import { config } from '../config';
 import { describe, type AppError } from '../lib/errors';
 import { getStore } from '../lib/store';
+import { versionLine } from '../lib/version';
+
+/** The project's short id, e.g. 'sfeywfzmtstrufybqhmj' from its URL. Public, like the URL itself. */
+export function projectRef(url: string = config.url): string {
+  try {
+    return new URL(url).hostname.split('.')[0] ?? url;
+  } catch {
+    return url;
+  }
+}
+
+export function isWrongCredentials(e: AppError): boolean {
+  return e.code === 'invalid_credentials' || /invalid login credentials/i.test(e.message);
+}
 
 export function SignIn({ reason }: { reason?: string }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AppError | null>(null);
 
@@ -30,6 +46,8 @@ export function SignIn({ reason }: { reason?: string }) {
           autoComplete="username"
           inputMode="email"
           autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -40,23 +58,40 @@ export function SignIn({ reason }: { reason?: string }) {
         <input
           id="password"
           className="input"
-          type="password"
+          type={show ? 'text' : 'password'}
           autoComplete="current-password"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+        <label className="note" style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44 }}>
+          <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} style={{ width: 20, height: 20 }} />
+          Show password
+        </label>
       </div>
       {error && (
-        <p className="error-text" role="alert">
-          {error.code === 'invalid_credentials' || /invalid login credentials/i.test(error.message)
-            ? `Wrong email or password. (${describe(error)})`
-            : describe(error)}
-        </p>
+        <div role="alert" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <p className="error-text">
+            {isWrongCredentials(error) ? `Wrong email or password. (${describe(error)})` : describe(error)}
+          </p>
+          {isWrongCredentials(error) && (
+            <p className="note">
+              Supabase has no user with this email and password in project <span className="mono">{projectRef()}</span>.
+              Check the password with Show password. In the Supabase dashboard, open that project, then Authentication →
+              Users: the user must be there, made with “Create new user” (an invited user has no password yet).
+            </p>
+          )}
+        </div>
       )}
       <button className="btn btn-primary" type="submit" disabled={busy}>
         {busy ? 'Signing in…' : 'Sign in'}
       </button>
+      <p className="footer">
+        Project {projectRef()} · {versionLine()}
+      </p>
     </form>
   );
 }
