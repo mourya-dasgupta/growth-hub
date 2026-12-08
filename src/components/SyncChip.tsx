@@ -13,11 +13,12 @@ export function SyncChip() {
       <button
         ref={chipRef}
         type="button"
-        className={`sync-chip sync-${chip.kind}`}
+        className={`sync-chip press sync-${chip.kind}`}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={`Sync: ${chip.text}. Show details`}
       >
+        <span className="dot" aria-hidden="true" />
         {chip.text}
       </button>
       <span className="sr-only" role="status">

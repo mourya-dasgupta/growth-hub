@@ -16,6 +16,8 @@ const sha = shortSha();
 
 export default defineConfig({
   base: './',
+  // One ~150 kB (gzipped) bundle, precached by the service worker; splitting it buys nothing offline.
+  build: { chunkSizeWarningLimit: 700 },
   plugins: [
     react(),
     {
@@ -35,8 +37,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: './',
         scope: './',
-        theme_color: '#16181b',
-        background_color: '#16181b',
+        theme_color: '#0b0c10',
+        background_color: '#0b0c10',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -44,7 +46,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,webmanifest,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },

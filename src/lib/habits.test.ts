@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { habit, HABITS } from '../test/fixtures';
-import { defaultDayType, groupSections, hasValue, isShown, reorder, todayLayout } from './habits';
+import { blocks, defaultDayType, filledCount, groupSections, hasValue, isShown, reorder, todayLayout } from './habits';
 
 describe('show_when', () => {
   const distance = HABITS.find((h) => h.key === 'distance_km')!;
@@ -28,14 +28,31 @@ describe('show_when', () => {
 });
 
 describe('layout', () => {
-  it('orders sections by their lowest sort_order and hides archived habits', () => {
-    const layout = todayLayout(HABITS, {});
-    expect(layout.daily.map((s) => s.name)).toEqual(['Morning', 'Training', 'Food', 'Work & learning', 'Evening']);
-    const morning = layout.daily[0]!.habits.map((h) => h.key);
+  it('orders sections by their lowest sort_order, hides archived habits, and has no "More" group', () => {
+    const sections = todayLayout(HABITS, {});
+    expect(sections.map((s) => s.name)).toEqual(['Morning', 'Training', 'Practice', 'Food', 'Work & learning', 'Evening']);
+    const morning = sections[0]!.habits.map((h) => h.key);
     expect(morning).not.toContain('old_one');
     expect(morning[0]).toBe('sleep_time');
-    expect(layout.moreCount).toBe(1);
-    expect(layout.more[0]!.name).toBe('Practice');
+    // Music was placed under "More"; it now shows with its section.
+    expect(sections[2]!.habits.map((h) => h.key)).toEqual(['music']);
+  });
+  it('draws ticks as chips, times and numbers as tiles, and the rest as rows', () => {
+    const morning = todayLayout(HABITS, {})[0]!.habits;
+    expect(blocks(morning).map((b) => (b.kind === 'row' ? `row:${b.habit.key}` : `${b.kind}:${b.habits.map((h) => h.key).join(',')}`))).toEqual([
+      'tiles:sleep_time,wake_time',
+      'row:sleep_quality',
+      'tiles:weight_kg',
+      'chips:morning_sunlight,stretching',
+    ]);
+    const food = todayLayout(HABITS, {})[3]!.habits;
+    const tiles = blocks(food).find((b) => b.kind === 'tiles');
+    expect(tiles && tiles.kind === 'tiles' && tiles.cols).toBe(2); // a stepper needs two across
+    expect(blocks(morning).find((b) => b.kind === 'tiles')).toMatchObject({ cols: 3 });
+  });
+  it('counts filled habits for a card', () => {
+    const morning = todayLayout(HABITS, {})[0]!.habits;
+    expect(filledCount(morning, { wake_time: '06:40', stretching: true, sleep_quality: 4, gym: true })).toBe(3);
   });
   it('groups any list of habits by section', () => {
     const g = groupSections([habit({ key: 'b', label: 'B', input_type: 'check', section: 'Y', sort_order: 5 }), habit({ key: 'a', label: 'A', input_type: 'check', section: 'X', sort_order: 9 })]);

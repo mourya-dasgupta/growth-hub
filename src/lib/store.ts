@@ -6,6 +6,7 @@ import type { Api, HabitPatch, NewHabit } from './api';
 import { addDays, localDate } from './dates';
 import { classify, describe, isNetworkError, type AppError } from './errors';
 import { defaultDayType, isClearing } from './habits';
+import { planHabitLayout } from './habitLayout';
 import { DAY_TYPE_KEY, viewDay } from './queue';
 import { Syncer, type SyncState } from './sync';
 
@@ -62,6 +63,7 @@ export class Store {
   private api: Api | null;
   private storage: Storage;
   readonly syncer: Syncer;
+  private tidying = false;
   /** Dates whose row changed while a refresh was loading; the refresh must not overwrite them. */
   private touchedDuringRefresh: Set<string> | null = null;
   state: AppState;
@@ -228,6 +230,37 @@ export class Store {
     });
     this.writeCache();
     void this.syncer.flush();
+    await this.tidyHabits();
+  }
+
+  /**
+   * Apply the owner's December 2026 habit layout once (src/lib/habitLayout.ts),
+   * through the same edits Settings makes. Stops at the first failure, shows it
+   * in the sync chip, and tries again after the next refresh.
+   */
+  async tidyHabits(): Promise<void> {
+    const api = this.api;
+    if (!api || this.tidying) return;
+    const plan = planHabitLayout(this.state.habits);
+    if (!plan) return;
+    this.tidying = true;
+    try {
+      for (const u of plan.updates) {
+        const res = await api.updateHabit(u.id, u.patch);
+        if (!res.ok) return this.reportError('Tidying your habits', res.error);
+        if (res.value?.key) this.set({ habits: this.state.habits.map((h) => (h.id === u.id ? res.value : h)) });
+      }
+      for (const habit of plan.inserts) {
+        const res = await api.addHabit(habit);
+        // 23505: another device added it a moment ago.
+        if (!res.ok && res.error.code !== '23505') return this.reportError('Tidying your habits', res.error);
+      }
+      const fresh = await api.loadHabits();
+      if (fresh.ok) this.set({ habits: fresh.value });
+      this.writeCache();
+    } finally {
+      this.tidying = false;
+    }
   }
 
   private loadFailed(error: AppError) {

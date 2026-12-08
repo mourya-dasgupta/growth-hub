@@ -2,6 +2,8 @@
 
 Written 8 Dec 2026 (IST). Read CLAUDE.md first: it has the working rules. This file says what to build.
 
+**Since launch:** the owner has changed some of this (dark only, no "open:" line, no "More", a leaner habit list, a new look). Where DECISIONS.md and this spec differ, DECISIONS.md wins.
+
 ## 1. The product
 
 Growth Hub is a private daily log. Each day the owner records sleep, training, food, focused work and a one-line win, and gets a score out of 10. He opens it from a Home Screen icon on his iPhone or a bookmark in Chrome on his MacBook. A full day takes under a minute of tapping, split across a morning and an evening visit.

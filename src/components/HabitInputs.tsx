@@ -1,9 +1,11 @@
-// One control per input type (SPEC 5.2). Each calls onSave with the value to store;
+// One control per input type. Each calls onSave with the value to store;
 // a clearing value (null, false, '', []) removes it.
-import { useState, type KeyboardEvent } from 'react';
+import { Check, Minus, Plus } from 'lucide-react';
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { Habit, Json } from '../types';
 import { isTimeString } from '../lib/dates';
-import { formatPoints } from '../lib/meter';
+import { haptic } from '../lib/haptics';
+import { labelWithUnit, ratingOptions } from '../lib/theme';
 import { useDebouncedCommit } from '../lib/useDebouncedCommit';
 
 export interface InputProps {
@@ -12,102 +14,96 @@ export interface InputProps {
   onSave: (v: Json) => void;
 }
 
-const tone = (h: Habit) => h.polarity;
+const isBad = (h: Habit) => h.polarity === 'bad';
 
 // ---- check ----------------------------------------------------------------
 
-export function CheckChip({ habit, value, onSave, points }: InputProps & { points: number | null }) {
+export function CheckChip({ habit, value, onSave }: InputProps) {
   const on = value === true;
   return (
     <button
       type="button"
-      className={`chip ${tone(habit)}`}
+      className={`chip press ${isBad(habit) ? 'bad' : ''}`}
       aria-pressed={on}
-      onClick={() => onSave(on ? null : true)}
+      onClick={() => {
+        haptic();
+        onSave(on ? null : true);
+      }}
     >
+      <span className="chip-tick" aria-hidden="true">
+        <Check size={15} strokeWidth={3} />
+      </span>
       {habit.label}
-      {points !== null && (
-        <span className="pts" aria-label={`${points} point${points === 1 ? '' : 's'}`}>
-          {formatPoints(points)}
-        </span>
-      )}
     </button>
   );
 }
 
 // ---- time -----------------------------------------------------------------
 
-export function TimeInput({ habit, value, onSave, suggestion }: InputProps & { suggestion: string | null }) {
+/**
+ * Shows the suggested time, dimmed and unsaved. Tapping opens the native picker
+ * at that time; closing it saves whatever it shows, changed or not, and the time
+ * turns green. Untouched, nothing is saved (CLAUDE.md rule 5).
+ */
+export function TimeTile({ habit, value, onSave, suggestion }: InputProps & { suggestion: string | null }) {
   const saved = isTimeString(value) ? value : null;
   const [draft, setDraft] = useState<string | null>(null);
-  const { schedule, flush, cancel } = useDebouncedCommit<string>((v) => {
+  // Set by a tap or click (not by tabbing past), so that closing the picker on the
+  // suggestion counts as choosing it.
+  const armed = useRef(false);
+  const changed = useRef(false);
+
+  const commit = (v: string) => {
     setDraft(null);
-    if (isTimeString(v)) onSave(v);
-    else if (v === '') onSave(null);
-  }, 1000);
+    if (isTimeString(v)) {
+      if (v !== saved) onSave(v);
+    } else if (v === '' && saved) {
+      onSave(null);
+    }
+  };
+  const { schedule, cancel } = useDebouncedCommit<string>(commit, 1000);
 
-  const shown = draft ?? saved ?? '';
-  const picker = (
-    <input
-      type="time"
-      aria-label={`${habit.label}: choose a time`}
-      value={shown}
-      onClick={(e) => {
-        try {
-          e.currentTarget.showPicker?.();
-        } catch {
-          /* Not supported: the native control still works. */
-        }
-      }}
-      onChange={(e) => {
-        setDraft(e.target.value);
-        schedule(e.target.value);
-      }}
-      onBlur={() => flush()}
-    />
-  );
+  const shown = draft ?? saved ?? suggestion ?? '';
+  const filled = draft !== null ? draft !== '' : saved !== null;
+  const state = filled ? shown : suggestion ? `suggested ${suggestion}, not saved` : 'not set';
 
-  // One structure in every state, so the native picker is never remounted while open.
-  const filled = !!(saved || draft);
   return (
-    <div className="row">
-      <span className="row-label">{habit.label}</span>
-      <span className="row-control">
-        {!filled && suggestion && (
-          <button
-            type="button"
-            className="chip suggest"
-            aria-label={`Save ${habit.label} as ${suggestion}`}
-            onClick={() => onSave(suggestion)}
-          >
-            {suggestion} ✓
-          </button>
-        )}
-        <span className="overlay-wrap">
-          {filled ? (
-            <span className="chip time-value good">{shown || '--:--'}</span>
-          ) : (
-            <span className="btn-link" aria-hidden="true">
-              {suggestion ? 'change' : 'set'}
-            </span>
-          )}
-          {picker}
-        </span>
-        {filled && (
-          <button
-            type="button"
-            className="clear-btn"
-            aria-label={`Clear ${habit.label}`}
-            onClick={() => {
-              cancel();
-              setDraft(null);
-              onSave(null);
-            }}
-          >
-            ×
-          </button>
-        )}
-      </span>
+    <div className={`tile time-tile ${filled ? 'filled' : ''}`}>
+      <span className="tile-label">{habit.label}</span>
+      <span className="tile-value mono">{shown || '--:--'}</span>
+      <input
+        type="time"
+        className="tile-overlay"
+        aria-label={`${habit.label}: ${state}`}
+        value={shown}
+        onPointerDown={() => {
+          armed.current = true;
+        }}
+        onClick={(e) => {
+          armed.current = true;
+          try {
+            e.currentTarget.showPicker?.();
+          } catch {
+            /* The native control still opens on tap. */
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') armed.current = true;
+        }}
+        onChange={(e) => {
+          changed.current = true;
+          setDraft(e.target.value);
+          schedule(e.target.value);
+        }}
+        onBlur={(e) => {
+          cancel();
+          const take = armed.current || changed.current;
+          armed.current = false;
+          changed.current = false;
+          if (take) commit(e.currentTarget.value);
+          else setDraft(null);
+        }}
+      />
     </div>
   );
 }
@@ -127,7 +123,8 @@ export function parseNumber(text: string): { ok: true; value: number | null } | 
   return Number.isFinite(n) ? { ok: true, value: n } : { ok: false };
 }
 
-export function NumberInput({ habit, value, onSave, placeholder }: InputProps & { placeholder: number | null }) {
+export function NumberTile({ habit, value, onSave, placeholder }: InputProps & { placeholder: number | null }) {
+  const id = useId();
   const saved = typeof value === 'number' ? String(value) : '';
   const [draft, setDraft] = useState<string | null>(null);
   const [bad, setBad] = useState(false);
@@ -142,39 +139,33 @@ export function NumberInput({ habit, value, onSave, placeholder }: InputProps & 
     if (p.value !== (typeof value === 'number' ? value : null)) onSave(p.value);
   };
   const { schedule, flush } = useDebouncedCommit<string>(commit, 800);
-  const shown = draft ?? saved;
   return (
-    <div className="row">
-      <label className="row-label" htmlFor={`h-${habit.key}`}>
-        {habit.label}
-      </label>
-      <span className="row-control num">
-        <input
-          id={`h-${habit.key}`}
-          className={`${saved ? 'filled' : ''} ${tone(habit)}`}
-          type="text"
-          inputMode={wholeUnits(habit) ? 'numeric' : 'decimal'}
-          enterKeyHint="done"
-          autoComplete="off"
-          placeholder={placeholder !== null ? String(placeholder) : ''}
-          value={shown}
-          aria-invalid={bad}
-          onChange={(e) => {
-            setDraft(e.target.value);
-            schedule(e.target.value);
-          }}
-          onBlur={() => flush()}
-          onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
-            if (e.key === 'Enter') {
-              flush();
-              e.currentTarget.blur();
-            }
-          }}
-        />
-        <span className="unit">{habit.unit ?? ''}</span>
-        {bad && <span className="inline-error">Type a number</span>}
-      </span>
-    </div>
+    <label className={`tile ${saved ? 'filled' : ''} ${isBad(habit) ? 'bad' : ''}`} htmlFor={id}>
+      <span className="tile-label">{labelWithUnit(habit)}</span>
+      <input
+        id={id}
+        className="tile-input mono"
+        type="text"
+        inputMode={wholeUnits(habit) ? 'numeric' : 'decimal'}
+        enterKeyHint="done"
+        autoComplete="off"
+        placeholder={placeholder !== null ? String(placeholder) : '–'}
+        value={draft ?? saved}
+        aria-invalid={bad}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          schedule(e.target.value);
+        }}
+        onBlur={() => flush()}
+        onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
+          if (e.key === 'Enter') {
+            flush();
+            e.currentTarget.blur();
+          }
+        }}
+      />
+      {bad && <span className="tile-error">Type a number</span>}
+    </label>
   );
 }
 
@@ -198,7 +189,8 @@ export function stepValue(current: number | null, h: Habit, dir: 1 | -1): number
   return Math.min(max, Math.max(min, next));
 }
 
-export function StepperInput({ habit, value, onSave }: InputProps) {
+export function StepperTile({ habit, value, onSave }: InputProps) {
+  const id = useId();
   const saved = typeof value === 'number' ? value : null;
   const [draft, setDraft] = useState<{ v: number | null } | null>(null);
   const { schedule } = useDebouncedCommit<number | null>((v) => {
@@ -207,30 +199,31 @@ export function StepperInput({ habit, value, onSave }: InputProps) {
   }, 400);
   const current = draft ? draft.v : saved;
   const tap = (dir: 1 | -1) => {
+    haptic();
     const next = stepValue(current, habit, dir);
     setDraft({ v: next });
     schedule(next);
   };
   return (
-    <div className="row">
-      <span className="row-label" id={`l-${habit.key}`}>
-        {habit.label}
+    <div className={`tile ${current !== null ? 'filled' : ''} ${isBad(habit) ? 'bad' : ''}`} role="group" aria-labelledby={id}>
+      <span className="tile-label" id={id}>
+        {labelWithUnit(habit)}
       </span>
-      <span className="row-control stepper" role="group" aria-labelledby={`l-${habit.key}`}>
-        <button type="button" aria-label={`Less ${habit.label}`} onClick={() => tap(-1)} disabled={current === null}>
-          −
+      <span className="stepper">
+        <button type="button" className="step-btn press" aria-label={`Less ${habit.label}`} onClick={() => tap(-1)} disabled={current === null}>
+          <Minus size={18} strokeWidth={2.5} />
         </button>
-        <span className={`val ${current !== null ? 'filled' : ''} ${tone(habit)}`} aria-live="polite">
+        <span className="step-val mono" aria-live="polite">
           {current === null ? '–' : current}
-          {current !== null && habit.unit ? <span className="unit"> {habit.unit}</span> : null}
         </span>
         <button
           type="button"
+          className="step-btn press"
           aria-label={`More ${habit.label}`}
           onClick={() => tap(1)}
           disabled={current !== null && habit.max_value !== null && current >= habit.max_value}
         >
-          +
+          <Plus size={18} strokeWidth={2.5} />
         </button>
       </span>
     </div>
@@ -239,27 +232,35 @@ export function StepperInput({ habit, value, onSave }: InputProps) {
 
 // ---- rating ---------------------------------------------------------------
 
-export function RatingInput({ habit, value, onSave }: InputProps) {
-  const min = habit.min_value ?? 1;
-  const max = habit.max_value ?? 5;
-  const n: number[] = [];
-  for (let i = min; i <= max && n.length < 11; i++) n.push(i);
+export function RatingRow({ habit, value, onSave }: InputProps) {
+  const id = useId();
+  const options = ratingOptions(habit);
+  const picked = options.find((o) => o.value === value);
   return (
-    <div className="row">
-      <span className="row-label" id={`l-${habit.key}`}>
-        {habit.label}
+    <div className="rate-row">
+      <span className="rate-label">
+        <span className="name" id={id}>
+          {habit.label}
+        </span>
+        <span className="word" style={picked ? { color: picked.colour } : undefined}>
+          {picked ? picked.word : 'Tap to rate'}
+        </span>
       </span>
-      <span className="row-control rating" role="group" aria-labelledby={`l-${habit.key}`}>
-        {n.map((i) => (
+      <span className="faces" role="group" aria-labelledby={id}>
+        {options.map((o) => (
           <button
-            key={i}
+            key={o.value}
             type="button"
-            className={tone(habit)}
-            aria-pressed={value === i}
-            aria-label={`${habit.label} ${i}`}
-            onClick={() => onSave(value === i ? null : i)}
+            className="face press"
+            style={{ '--c': o.colour } as CSSProperties}
+            aria-pressed={value === o.value}
+            aria-label={`${habit.label} ${o.value}: ${o.word}`}
+            onClick={() => {
+              haptic();
+              onSave(value === o.value ? null : o.value);
+            }}
           >
-            {i}
+            {o.face ? <span className="emo">{o.face}</span> : <span className="mono">{o.value}</span>}
           </button>
         ))}
       </span>
@@ -269,20 +270,24 @@ export function RatingInput({ habit, value, onSave }: InputProps) {
 
 // ---- select ---------------------------------------------------------------
 
-export function SelectInput({ habit, value, onSave }: InputProps) {
+export function SelectRow({ habit, value, onSave }: InputProps) {
+  const id = useId();
   return (
-    <div className="row-block">
-      <span className="row-label" id={`l-${habit.key}`}>
+    <div className="select-row">
+      <span className="name" id={id}>
         {habit.label}
       </span>
-      <span className="seg-buttons" role="group" aria-labelledby={`l-${habit.key}`}>
+      <span className="segmented" role="group" aria-labelledby={id}>
         {(habit.options ?? []).map((o) => (
           <button
             key={o}
             type="button"
-            className={habit.polarity === 'neutral' ? '' : tone(habit)}
+            className="press"
             aria-pressed={value === o}
-            onClick={() => onSave(value === o ? null : o)}
+            onClick={() => {
+              haptic();
+              onSave(value === o ? null : o);
+            }}
           >
             {o}
           </button>
@@ -294,40 +299,33 @@ export function SelectInput({ habit, value, onSave }: InputProps) {
 
 // ---- multi ----------------------------------------------------------------
 
-export function MultiInput({
-  habit,
-  value,
-  onSave,
-  pointsFor,
-}: InputProps & { pointsFor: (option: string) => number | null }) {
+export function MultiInput({ habit, value, onSave }: InputProps) {
+  const id = useId();
   const picked = Array.isArray(value) ? (value as string[]) : [];
   const toggle = (o: string) => {
+    haptic();
     const next = picked.includes(o) ? picked.filter((x) => x !== o) : [...picked, o];
     const order = habit.options ?? [];
     next.sort((a, b) => order.indexOf(a) - order.indexOf(b));
     onSave(next.length ? next : null);
   };
   return (
-    <div className="row-block">
-      <span className="row-label" id={`l-${habit.key}`}>
+    <div className="field-block">
+      <span className="caption" id={id}>
         {habit.label}
       </span>
-      <span className="chips" role="group" aria-labelledby={`l-${habit.key}`} style={{ padding: 0 }}>
-        {(habit.options ?? []).map((o) => {
-          const pts = pointsFor(o);
-          return (
-            <button
-              key={o}
-              type="button"
-              className={`chip chip-small ${habit.polarity === 'neutral' ? 'good' : tone(habit)}`}
-              aria-pressed={picked.includes(o)}
-              onClick={() => toggle(o)}
-            >
-              {o}
-              {pts !== null && <span className="pts">{formatPoints(pts)}</span>}
-            </button>
-          );
-        })}
+      <span className="chips" role="group" aria-labelledby={id}>
+        {(habit.options ?? []).map((o) => (
+          <button
+            key={o}
+            type="button"
+            className={`chip chip-sm press ${isBad(habit) ? 'bad' : ''}`}
+            aria-pressed={picked.includes(o)}
+            onClick={() => toggle(o)}
+          >
+            {o}
+          </button>
+        ))}
       </span>
     </div>
   );
@@ -335,37 +333,43 @@ export function MultiInput({
 
 // ---- text -----------------------------------------------------------------
 
-export function TextInput({ habit, value, onSave }: InputProps) {
+/** One line, saved 1 s after typing stops and on leaving the field. A note sits under its meal with no caption. */
+export function TextInput({ habit, value, onSave, note = false }: InputProps & { note?: boolean }) {
+  const id = useId();
   const saved = typeof value === 'string' ? value : '';
   const [draft, setDraft] = useState<string | null>(null);
   const { schedule, flush } = useDebouncedCommit<string>((v) => {
     setDraft(null);
     if (v.trim() !== saved.trim()) onSave(v.trim() === '' ? null : v);
   }, 1000);
-  const shown = draft ?? saved;
+  const input = (
+    <input
+      id={id}
+      className={`text-input ${saved ? 'filled' : ''} ${note ? 'note-input' : ''}`}
+      type="text"
+      maxLength={500}
+      enterKeyHint="done"
+      autoComplete="off"
+      aria-label={note ? habit.label : undefined}
+      placeholder={note ? `${habit.label} (optional)` : 'Tip: tap 🎤 on the keyboard to dictate'}
+      value={draft ?? saved}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        schedule(e.target.value);
+      }}
+      onBlur={() => flush()}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') e.currentTarget.blur();
+      }}
+    />
+  );
+  if (note) return input;
   return (
-    <div className="row-block">
-      <label className="row-label" htmlFor={`h-${habit.key}`}>
+    <div className="field-block">
+      <label className="caption" htmlFor={id}>
         {habit.label}
       </label>
-      <input
-        id={`h-${habit.key}`}
-        className={`text-input ${saved ? 'filled' : ''}`}
-        type="text"
-        maxLength={500}
-        enterKeyHint="done"
-        autoComplete="off"
-        value={shown}
-        onChange={(e) => {
-          setDraft(e.target.value);
-          schedule(e.target.value);
-        }}
-        onBlur={() => flush()}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur();
-        }}
-      />
-      {!saved && draft === null && <p className="hint">Tip: tap the mic on the keyboard to dictate</p>}
+      {input}
     </div>
   );
 }

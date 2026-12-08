@@ -1,4 +1,5 @@
 import { vi } from 'vitest';
+import type { Habit } from '../types';
 import type { Api } from '../lib/api';
 import type { QueueItem } from '../lib/queue';
 import type { SendResult } from '../lib/sync';
@@ -22,8 +23,8 @@ export function fakeApi(overrides: Partial<Api> = {}): Api & { sent: QueueItem[]
       sent.push(item);
       return new Promise<SendResult>(() => {});
     }),
-    updateHabit: vi.fn(),
-    addHabit: vi.fn(),
+    updateHabit: vi.fn(async (id: string, patch) => ({ ok: true as const, value: { id, ...patch } as Habit })),
+    addHabit: vi.fn(async (habit) => ({ ok: true as const, value: { id: `new-${habit.key}`, ...habit } as Habit })),
     ...overrides,
   };
   return api;

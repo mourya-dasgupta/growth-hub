@@ -3,6 +3,7 @@
 A private, phone-first daily log: sleep, training, food, focused work and one line about the day, scored out of 10. It installs to the iPhone Home Screen, works offline, and runs on Supabase.
 
 - **Under a minute a day, in taps,** across a morning and an evening visit. Every tap saves itself, and edits made with no signal sync later.
+- **Dark, colour-coded and compact:** one card per part of the day, chips for ticks, tiles for times and numbers, a five-face scale for ratings.
 - **Habits are data.** Add, rename, hide and reorder them in the app, with no deploy.
 - **The score is computed in Postgres from dated rules,** so changing a rule never rewrites the score an earlier day earned.
 - **Row level security on every table.** Clients can only read their own rows and can only write through validating database functions.
@@ -10,13 +11,13 @@ A private, phone-first daily log: sleep, training, food, focused work and one li
 **Live:** https://mourya-dasgupta.github.io/growth-hub/ (sign-ups are off; it's a private log).
 
 <p>
-  <img src="docs/screenshots/today-dark.png" width="240" alt="Today, dark theme: weekday, date arrows, day type, the ten-segment meter at 4 / 10, and the morning habits">
-  <img src="docs/screenshots/today-light.png" width="240" alt="Today in the light theme">
-  <img src="docs/screenshots/history.png" width="240" alt="History: the last 30 days with scores, mini meters and unlogged days in red">
+  <img src="docs/screenshots/today-dark.png" width="240" alt="Today: weekday, date, colour-coded day types, the score with its ten-segment meter, and the Morning card with time tiles, the five-face sleep rating and ticked chips">
+  <img src="docs/screenshots/today-new-morning.png" width="240" alt="A new day: suggested times and last weight shown dimmed and unsaved, day type marked auto">
+  <img src="docs/screenshots/today-375-scrolled.png" width="240" alt="Training and Nutrition cards on a 375 px screen: workout chips, Worked on, a stepper tile and inline meal choices">
 </p>
 <p>
-  <img src="docs/screenshots/today-375-scrolled.png" width="240" alt="Today further down: training chips, the Worked on multi-select, a stepper and the food choices">
-  <img src="docs/screenshots/settings.png" width="240" alt="Settings: habits with rename, Daily or More, reorder and archive">
+  <img src="docs/screenshots/history.png" width="240" alt="History: streak, the last 30 days with colour-coded scores, day types and mini meters, unlogged days in red">
+  <img src="docs/screenshots/settings.png" width="240" alt="Settings: habits by section with reorder and archive">
   <img src="docs/screenshots/sign-in.png" width="240" alt="Sign in">
 </p>
 

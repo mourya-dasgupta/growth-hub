@@ -23,6 +23,8 @@ const server = spawn('npx', ['vite', 'preview', '--port', '4319', '--strictPort'
 await new Promise((r) => setTimeout(r, 2500));
 
 const days = new Map(fx.days.map((d) => [d.log_date, d]));
+// Fresh copies per run: the app applies its habit layout through PATCH and POST below.
+let habits = structuredClone(fx.habits);
 
 async function mock(page) {
   await page.route(`${cfg.url}/**`, async (route) => {
@@ -30,7 +32,21 @@ async function mock(page) {
     const json = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     const p = url.pathname;
     if (p.endsWith('/rpc/bootstrap_user')) return json({ timezone: 'Asia/Kolkata', habits: fx.habits.length, rules: 15 });
-    if (p.endsWith('/rest/v1/habits')) return json(fx.habits);
+    if (p.endsWith('/rest/v1/habits')) {
+      const method = route.request().method();
+      if (method === 'PATCH') {
+        const id = url.searchParams.get('id')?.replace('eq.', '');
+        const row = habits.find((h) => h.id === id);
+        Object.assign(row, route.request().postDataJSON());
+        return json(row);
+      }
+      if (method === 'POST') {
+        const row = { id: crypto.randomUUID(), options: null, unit: null, step: null, min_value: null, max_value: null, show_when: null, archived: false, ...route.request().postDataJSON() };
+        habits.push(row);
+        return json(row, 201);
+      }
+      return json(habits);
+    }
     if (p.endsWith('/rest/v1/score_rules')) return json(fx.rules);
     if (p.endsWith('/rest/v1/day_logs')) {
       const eq = url.searchParams.get('log_date');
@@ -65,10 +81,11 @@ const session = {
 };
 
 const browser = await chromium.launch();
-async function shoot(name, { scheme = 'dark', width = 390, height = 844, signedIn = true, act } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme: scheme, isMobile: true, hasTouch: true });
+async function shoot(name, { width = 390, height = 844, signedIn = true, act, time = '2026-12-08T20:30:00+05:30' } = {}) {
+  habits = structuredClone(fx.habits);
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme: 'dark', isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
-  await page.clock.install({ time: new Date('2026-12-08T20:30:00+05:30') });
+  await page.clock.install({ time: new Date(time) });
   await mock(page);
   if (signedIn) {
     await page.addInitScript(
@@ -79,7 +96,7 @@ async function shoot(name, { scheme = 'dark', width = 390, height = 844, signedI
     );
   }
   await page.goto('http://localhost:4319/');
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1500);
   if (act) await act(page);
   await page.waitForTimeout(300);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -90,7 +107,7 @@ async function shoot(name, { scheme = 'dark', width = 390, height = 844, signedI
 
 try {
   await shoot('today-dark');
-  await shoot('today-light', { scheme: 'light' });
+  await shoot('today-new-morning', { time: '2026-12-09T07:30:00+05:30' });
   await shoot('today-375-scrolled', { width: 375, height: 812, act: (p) => p.mouse.wheel(0, 700) });
   await shoot('history', { act: (p) => p.getByRole('button', { name: 'History' }).click() });
   await shoot('settings', { act: (p) => p.getByRole('button', { name: 'Settings' }).click() });

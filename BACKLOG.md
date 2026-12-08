@@ -20,5 +20,5 @@ Nothing here starts before the gate in DECISIONS.md: 18 of the first 21 days fro
 
 Only if all three hold: 90 days of personal use, EvalGate shipped, and HexaHang selling beyond friends.
 
-- Starter templates instead of one starter set; onboarding; sign-ups on; pricing; a landing page.
+- Starter templates instead of one starter set; onboarding; sign-ups on; pricing; a landing page. Fold the owner's December 2026 layout (`src/lib/habitLayout.ts`) into `seed_starter` with a new migration at that point.
 - A paid Supabase plan once other people depend on it.

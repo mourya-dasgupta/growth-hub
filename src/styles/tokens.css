@@ -1,57 +1,41 @@
-/* Design tokens: the only place colours, sizes and fonts are defined. Dark first. */
+/* Design tokens: the only place base colours, sizes and fonts are defined. Dark only. */
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
 
-  --bg: #16181b;
-  --surface: #1e2125;
-  --surface-2: #272b30;
-  --line: #33383e;
-  --text: #e8eaed;
-  --text-dim: #9aa1a9;
-  --text-faint: #858c94;
+  --bg: #0b0c10;
+  --card: #13151c;
+  --card-line: rgba(255, 255, 255, 0.07);
+  --surface: #1a1d26;
+  --surface-2: #242834;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #f2f4f8;
+  --text-dim: #a8afbd;
+  --text-faint: #8b93a3;
+  --ink: #0b0c10;
 
-  --accent: #3ecf8e;
-  --accent-ink: #0c2a1c;
-  --accent-soft: rgba(62, 207, 142, 0.16);
-  --warn: #ff6b5b;
-  --warn-ink: #2e0d09;
-  --warn-soft: rgba(255, 107, 91, 0.16);
-  --blue: #5ea8ff;
-  --blue-soft: rgba(94, 168, 255, 0.16);
+  --accent: #34d399; /* logged, done, good */
+  --accent-2: #a3e635;
+  --cyan: #22d3ee;
+  --rose: #fb7185; /* ticked bad habits, an unlogged yesterday, errors */
+  --rose-2: #f43f5e;
+  --amber: #fbbf24;
+  --blue: #60a5fa; /* tomorrow, offline */
+  --violet: #a78bfa;
 
-  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --grad-score: linear-gradient(100deg, #22d3ee 0%, #34d399 50%, #a3e635 100%);
+  --glass: rgba(22, 25, 33, 0.72);
+
+  --font: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
 
   --tap: 44px;
-  --radius: 12px;
-  --radius-pill: 999px;
-  --gap: 8px;
-  --pad: 16px;
-  --tabbar-h: 56px;
+  --radius: 14px;
+  --radius-card: 22px;
+  --pad: 14px;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f4f5f6;
-    --surface: #ffffff;
-    --surface-2: #eceef0;
-    --line: #d5d9dd;
-    --text: #15181b;
-    --text-dim: #555c64;
-    --text-faint: #646b73;
-
-    --accent: #0e7a4b;
-    --accent-ink: #ffffff;
-    --accent-soft: rgba(14, 122, 75, 0.12);
-    --warn: #bf3427;
-    --warn-ink: #ffffff;
-    --warn-soft: rgba(211, 58, 44, 0.1);
-    --blue: #1a62bb;
-    --blue-soft: rgba(31, 111, 209, 0.1);
-  }
 }

@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { setStore, Store } from '../lib/store';
@@ -32,10 +32,12 @@ describe('Today', () => {
     render(<Today date={TODAY} today={TODAY} onDate={() => {}} />);
 
     expect(screen.getByRole('heading', { name: 'Tuesday' })).toBeInTheDocument();
-    expect(screen.getByText('● TODAY')).toHaveClass('rel-today');
+    expect(screen.getByText('TODAY')).toHaveClass('rel-today');
     expect(screen.getByText('synced ✓')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Score 3.5 out of 10' })).toBeInTheDocument();
-    expect(screen.getByText(/^open: Stretching · Meditation/)).toBeInTheDocument();
+    // No "open:" line and no points on the chips any more.
+    expect(screen.queryByText(/^open:/)).not.toBeInTheDocument();
+    expect(screen.queryByText('½')).not.toBeInTheDocument();
 
     // Day type saved on the row: WFH, not marked automatic.
     expect(screen.getByRole('button', { name: 'WFH' })).toHaveAttribute('aria-pressed', 'true');
@@ -43,14 +45,17 @@ describe('Today', () => {
     // Saved values show; show_when reveals "Worked on" because Gym is ticked; Distance stays hidden.
     expect(screen.getByRole('button', { name: /Morning sunlight/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: /Stretching/ })).toHaveAttribute('aria-pressed', 'false');
-    expect(within(screen.getByRole('button', { name: /Stretching/ })).getByText('½')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Worked on' })).toBeInTheDocument();
-    expect(screen.queryByLabelText('Distance')).not.toBeInTheDocument();
-    expect(screen.getByLabelText('Weight')).toHaveValue('78.4');
+    expect(screen.queryByText(/Distance/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Weight (kg)')).toHaveValue('78.4');
+    expect(screen.getByLabelText('Woke at: 06:40')).toBeInTheDocument();
 
-    // Archived habits are hidden; "more" habits sit behind More (1).
+    // Archived habits are hidden; there is no "More" group; each section is a card with a tally.
     expect(screen.queryByText('Old habit')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '▸ More (1)' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /More \(/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Music/ })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Morning' })).toBeInTheDocument();
+    expect(screen.getByLabelText('3 of 6 filled')).toBeInTheDocument();
   });
 
   it('suggests but does not save until tapped, then saves the default day type first', async () => {
@@ -58,14 +63,17 @@ describe('Today', () => {
     render(<Today date={TODAY} today={TODAY} onDate={() => {}} />);
 
     // Weight's last value is only a placeholder.
-    expect(screen.getByLabelText('Weight')).toHaveValue('');
-    expect(screen.getByLabelText('Weight')).toHaveAttribute('placeholder', '78.4');
+    expect(screen.getByLabelText('Weight (kg)')).toHaveValue('');
+    expect(screen.getByLabelText('Weight (kg)')).toHaveAttribute('placeholder', '78.4');
     // Day type is automatic (WFH on a Tuesday) and not saved.
     expect(screen.getByRole('button', { name: 'WFH (automatic, not saved yet)' })).toHaveAttribute('aria-pressed', 'true');
     expect(store.state.sync.queue).toHaveLength(0);
     expect(api.sent).toHaveLength(0);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Save Woke at as 06:50' }));
+    // Tapping the suggested time and closing the picker saves it.
+    const wake = screen.getByLabelText('Woke at: suggested 06:50, not saved');
+    fireEvent.pointerDown(wake);
+    fireEvent.blur(wake);
     expect(store.state.sync.queue.map((q) => [q.key, q.value])).toEqual([
       ['__day_type', 'WFH'],
       ['wake_time', '06:50'],
@@ -78,14 +86,14 @@ describe('Today', () => {
   it('marks an unlogged yesterday in red', () => {
     setup();
     render(<Today date={YESTERDAY} today={TODAY} onDate={() => {}} />);
-    expect(screen.getByText('● YESTERDAY')).toHaveClass('rel-yesterday-open');
+    expect(screen.getByText('YESTERDAY')).toHaveClass('rel-open');
     expect(screen.getByRole('img', { name: 'Score 0 out of 10' })).toBeInTheDocument();
   });
 
   it('does not go past tomorrow', () => {
     setup();
     render(<Today date="2026-12-09" today={TODAY} onDate={() => {}} />);
-    expect(screen.getByText('● TOMORROW')).toHaveClass('rel-tomorrow');
+    expect(screen.getByText('TOMORROW')).toHaveClass('rel-tomorrow');
     expect(screen.getByRole('button', { name: 'Next day' })).toBeDisabled();
   });
 
@@ -94,7 +102,7 @@ describe('Today', () => {
     render(<Today date={TODAY} today={TODAY} onDate={() => {}} />);
     await userEvent.click(screen.getByRole('button', { name: /Junk food/ }));
     expect(screen.getByRole('button', { name: /Junk food/ })).toHaveAttribute('aria-pressed', 'true');
-    await userEvent.click(screen.getByRole('button', { name: 'Sleep quality 4' }));
+    await userEvent.click(screen.getByRole('button', { name: /Sleep quality 4/ }));
     expect(store.view(TODAY).data.sleep_quality).toBeUndefined();
     act(() => store.syncer.clear());
   });

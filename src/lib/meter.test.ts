@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { breakdown, RULES } from '../test/fixtures';
-import { emptyBreakdown, formatPoints, formatScore, openLine, pointsFor, rulesOn, segments } from './meter';
+import { emptyBreakdown, formatPoints, formatScore, rulesOn, segments } from './meter';
 
 describe('meter from a breakdown', () => {
   it('fills, half-fills and empties slots from the server’s met flags', () => {
@@ -11,12 +11,6 @@ describe('meter from a breakdown', () => {
   it('is ten empty segments with no rules or nothing met', () => {
     expect(segments([])).toHaveLength(10);
     expect(segments(breakdown([])).every((s) => s === 'empty')).toBe(true);
-  });
-
-  it('lists open rules, or says Full day.', () => {
-    const all = RULES.map((r) => r.label);
-    expect(openLine(breakdown(all))).toBe('Full day.');
-    expect(openLine(breakdown(all.filter((l) => l !== 'Stretching' && l !== 'Biggest win')))).toBe('open: Stretching · Biggest win');
   });
 
   it('formats the server score with a decimal only when needed', () => {
@@ -46,13 +40,6 @@ describe('rules for a date', () => {
     const b = emptyBreakdown(RULES, '2026-12-08');
     expect(b).toHaveLength(15);
     expect(b.every((x) => !x.met)).toBe(true);
-    expect(openLine(b).startsWith('open: Wake by 8:00 · ')).toBe(true);
-  });
-  it('finds the points a chip scores', () => {
-    expect(pointsFor(RULES, '2026-12-08', 'stretching')).toBe(0.5);
-    expect(pointsFor(RULES, '2026-12-08', 'gym')).toBe(1);
-    expect(pointsFor(RULES, '2026-12-08', 'junk_food')).toBeNull();
-    expect(pointsFor(RULES, '2026-12-08', 'muscle_focus', 'Knees')).toBe(0.5);
-    expect(pointsFor(RULES, '2026-12-08', 'muscle_focus', 'Legs')).toBeNull();
+    expect(b[0]!.label).toBe('Wake by 8:00');
   });
 });

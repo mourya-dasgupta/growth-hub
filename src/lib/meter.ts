@@ -32,13 +32,6 @@ export function segments(breakdown: BreakdownItem[]): Segment[] {
   return out;
 }
 
-/** The `open:` line: unmet rule labels, or 'Full day.' */
-export function openLine(breakdown: BreakdownItem[]): string {
-  const open = breakdown.filter((b) => !b.met).map((b) => b.label);
-  if (breakdown.length > 0 && open.length === 0) return 'Full day.';
-  return `open: ${open.join(' · ')}`;
-}
-
 /** '7.5', '7', '10' — a decimal only when needed. Formats the server's number; never computes one. */
 export function formatScore(score: number | string | null | undefined): string {
   const n = Number(score ?? 0);
@@ -57,14 +50,4 @@ export function formatPoints(points: number): string {
 /** The breakdown to show for a day: the server's, or an empty one from the rules. */
 export function breakdownFor(row: DayRow | null, rules: ScoreRule[], date: string): BreakdownItem[] {
   return row ? row.score_breakdown : emptyBreakdown(rules, date);
-}
-
-/** Points shown on a check chip (or a multi option) that a rule in force scores, if any. */
-export function pointsFor(rules: ScoreRule[], date: string, key: string, option?: string): number | null {
-  for (const r of rulesOn(rules, date)) {
-    if (!r.habit_keys.includes(key)) continue;
-    if (option === undefined && r.kind === 'any_true') return Number(r.points);
-    if (option !== undefined && r.kind === 'option_selected' && r.option_value === option) return Number(r.points);
-  }
-  return null;
 }

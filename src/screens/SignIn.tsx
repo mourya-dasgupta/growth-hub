@@ -35,60 +35,63 @@ export function SignIn({ reason }: { reason?: string }) {
 
   return (
     <form className="center-screen" onSubmit={submit}>
-      <h1>Growth Hub</h1>
+      <h1 className="brand">Growth Hub</h1>
       <p>{reason ?? 'Sign in once on this device.'}</p>
-      <div className="field">
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          className="input"
-          type="email"
-          autoComplete="username"
-          inputMode="email"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          className="input"
-          type={show ? 'text' : 'password'}
-          autoComplete="current-password"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <label className="note" style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44 }}>
-          <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} style={{ width: 20, height: 20 }} />
-          Show password
-        </label>
-      </div>
-      {error && (
-        <div role="alert" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <p className="error-text">
-            {isWrongCredentials(error) ? `Wrong email or password. (${describe(error)})` : describe(error)}
-          </p>
-          {isWrongCredentials(error) && (
-            <p className="note">
-              Supabase has no user with this email and password in project <span className="mono">{projectRef()}</span>.
-              Check the password with Show password. In the Supabase dashboard, open that project, then Authentication →
-              Users: the user must be there, made with “Create new user” (an invited user has no password yet).
-            </p>
-          )}
+      <div className="glass-card">
+        <div className="field">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            className="input"
+            type="email"
+            autoComplete="username"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
         </div>
-      )}
-      <button className="btn btn-primary" type="submit" disabled={busy}>
-        {busy ? 'Signing in…' : 'Sign in'}
-      </button>
+        <div className="field">
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            className="input"
+            type={show ? 'text' : 'password'}
+            autoComplete="current-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <label className="checkline">
+            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
+            Show password
+          </label>
+        </div>
+        {error && (
+          <div role="alert" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <p className="error-text">
+              {isWrongCredentials(error) ? `Wrong email or password. (${describe(error)})` : describe(error)}
+            </p>
+            {isWrongCredentials(error) && (
+              <p className="note">
+                Supabase has no user with this email and password in project{' '}
+                <span className="mono">{projectRef()}</span>. Check the password with Show password. In the Supabase
+                dashboard, open that project, then Authentication → Users: the user must be there, made with “Create new
+                user” (an invited user has no password yet).
+              </p>
+            )}
+          </div>
+        )}
+        <button className="btn btn-primary press" type="submit" disabled={busy}>
+          {busy ? 'Signing in…' : 'Sign in'}
+        </button>
+      </div>
       <p className="footer">
         Project {projectRef()} · {versionLine()}
       </p>

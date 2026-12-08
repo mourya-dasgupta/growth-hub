@@ -5,7 +5,7 @@ import { versionLine } from '../lib/version';
 export function NotConfigured() {
   return (
     <div className="center-screen">
-      <h1>Not configured yet</h1>
+      <h1 className="brand">Not configured yet</h1>
       <p>
         The app doesn’t know which Supabase project to use. <code>config/supabase.public.json</code> still holds
         placeholder values; ask Claude to fill in the project URL and publishable key.
@@ -18,7 +18,7 @@ export function NotConfigured() {
 export function Loading() {
   return (
     <div className="center-screen" aria-busy="true">
-      <h1>Growth Hub</h1>
+      <h1 className="brand">Growth Hub</h1>
       <p>Loading…</p>
     </div>
   );
@@ -27,7 +27,7 @@ export function Loading() {
 export function LoadFailed({ error }: { error: AppError | null }) {
   return (
     <div className="center-screen">
-      <h1>Can’t load</h1>
+      <h1 className="brand">Can’t load</h1>
       <p>The app couldn’t reach your data, and there is no copy on this device yet.</p>
       {error && <p className="error-text">{describe(error)}</p>}
       <button type="button" className="btn btn-primary" onClick={() => void getStore().refresh()}>

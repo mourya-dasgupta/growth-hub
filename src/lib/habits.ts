@@ -33,14 +33,44 @@ export function groupSections(habits: Habit[]): Section[] {
   return [...map.entries()].map(([name, list]) => ({ name, habits: list }));
 }
 
-/** The Today layout: daily habits by section, and the "More" group at the end. */
-export function todayLayout(habits: Habit[], data: Record<string, Json>) {
-  const visible = habits.filter((h) => !h.archived && isShown(h, data));
-  return {
-    daily: groupSections(visible.filter((h) => h.placement === 'daily')),
-    more: groupSections(visible.filter((h) => h.placement === 'more')),
-    moreCount: visible.filter((h) => h.placement === 'more').length,
-  };
+/** The Today layout: every visible, non-archived habit, by section. ("More" was removed, Dec 2026.) */
+export function todayLayout(habits: Habit[], data: Record<string, Json>): Section[] {
+  return groupSections(habits.filter((h) => !h.archived && isShown(h, data)));
+}
+
+export type Block =
+  | { kind: 'chips'; habits: Habit[] }
+  | { kind: 'tiles'; habits: Habit[]; cols: 2 | 3 }
+  | { kind: 'row'; habit: Habit };
+
+const TILE_TYPES = new Set(['time', 'number', 'stepper']);
+
+/**
+ * How a section is drawn: neighbouring ticks share a row of chips; neighbouring
+ * times, numbers and steppers share a grid of tiles (three across, or two when a
+ * stepper needs the room); everything else gets a row of its own.
+ */
+export function blocks(habits: Habit[]): Block[] {
+  const out: Block[] = [];
+  for (const h of habits) {
+    const last = out[out.length - 1];
+    if (h.input_type === 'check') {
+      if (last?.kind === 'chips') last.habits.push(h);
+      else out.push({ kind: 'chips', habits: [h] });
+    } else if (TILE_TYPES.has(h.input_type)) {
+      if (last?.kind === 'tiles') last.habits.push(h);
+      else out.push({ kind: 'tiles', habits: [h], cols: 3 });
+    } else {
+      out.push({ kind: 'row', habit: h });
+    }
+  }
+  for (const b of out) if (b.kind === 'tiles' && b.habits.some((h) => h.input_type === 'stepper')) b.cols = 2;
+  return out;
+}
+
+/** How many of a section's habits have a value, for the card's "3/8". */
+export function filledCount(habits: Habit[], data: Record<string, Json>): number {
+  return habits.filter((h) => hasValue(data[h.key])).length;
 }
 
 /** Weekend on Saturday and Sunday, WFH otherwise. */

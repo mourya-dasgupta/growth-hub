@@ -1,3 +1,4 @@
+import { CalendarCheck2, History as HistoryIcon, Settings2 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { localDate } from './lib/dates';
 import { useUpdateChip } from './lib/pwa';
@@ -9,6 +10,12 @@ import { SignIn } from './screens/SignIn';
 import { LoadFailed, Loading, NotConfigured } from './screens/Status';
 
 type Tab = 'today' | 'history' | 'settings';
+
+const TABS = [
+  { id: 'today', label: 'Today', Icon: CalendarCheck2 },
+  { id: 'history', label: 'History', Icon: HistoryIcon },
+  { id: 'settings', label: 'Settings', Icon: Settings2 },
+] as const;
 
 /** The local date, refreshed when the clock passes midnight or the app returns to the foreground. */
 function useToday(): string {
@@ -84,12 +91,11 @@ export function App() {
         {tab === 'settings' && <Settings today={today} updateChip={updateChip} />}
       </div>
       <nav className="tabbar" aria-label="Main">
-        <div className="tabbar-inner">
-          {(['today', 'history', 'settings'] as const).map((t) => (
+          {TABS.map(({ id: t, label, Icon }) => (
             <button
               key={t}
               type="button"
-              className="tab"
+              className="tab press"
               aria-current={tab === t ? 'page' : undefined}
               onClick={() => {
                 if (t === 'today' && tab === 'today') setDate(today);
@@ -97,10 +103,10 @@ export function App() {
                 window.scrollTo(0, 0);
               }}
             >
-              {t === 'today' ? 'Today' : t === 'history' ? 'History' : 'Settings'}
+              <Icon size={18} strokeWidth={2.3} aria-hidden="true" />
+              {label}
             </button>
           ))}
-        </div>
       </nav>
     </>
   );

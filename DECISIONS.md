@@ -4,6 +4,22 @@ Newest first. Each entry says what was decided, why, and how to undo it. Dates a
 
 **Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
 
+## 8 Dec 2026: a leaner, more colourful Today (owner's request)
+
+The owner asked, after first use: dark only; more colour and a 2026 "premium" feel; no "open:" line; no points on chips; one tap for times; a trendier rating; a tidier habit list; no "More". These override SPEC.md where they differ.
+
+35. **Dark only.** The light theme and `prefers-color-scheme` handling are gone. *Undo:* restore the light block in `src/styles/tokens.css` (git history).
+36. **Look, from a search of 2026 design trends:** near-black (not pure black) background with a faint aurora; one colour-coded card per section (Morning amber, Training coral, Nutrition green, Productivity violet, Evening indigo), each with an icon (lucide, ISC licence); ticked chips fill with the section's gradient and a check; bad habits fill rose; day types have their own colours; the meter runs cyan → green → lime; the tab bar is a floating glass capsule like iOS 26's. All text is at least 4.5:1 (WCAG AA). *Undo:* `src/styles/app.css`, `src/lib/theme.ts`.
+37. **Fonts:** Geist and Geist Mono (SIL OFL), Latin files only (about 52 KB), bundled and precached so they work offline. This replaces SPEC 8's "system fonts only", at the owner's request. *Undo:* remove `src/styles/fonts.css` and the two `@fontsource-variable` packages; the stacks fall back to the system font.
+38. **Ratings are a five-face scale** (😣 🙁 😐 🙂 😄, Awful → Great), colour-coded red → green with the chosen word under the label; the search found this is what mood apps use. A bad-polarity rating (Stress) runs 😌 → 😫 and green → red. Ratings with another range show numbers. *Undo:* `RatingRow` in `src/components/HabitInputs.tsx`.
+39. **Removed from Today:** the "open:" line, the ½/1 points on chips, and the "More" group (`placement` is now ignored; Settings has no Daily ⇄ More switch). The meter and score stay. *Undo:* git history of `src/screens/Today.tsx`.
+40. **Times are one tile:** it shows the suggested time, dimmed. Tapping it opens the native picker at that time, and closing the picker saves whatever it shows, changed or not; the time turns green. No "change", ✓ or ×. **An untouched suggestion is still not saved** (CLAUDE.md rule 5: v1 saved defaults as real data, and "Wake by 8:00" would score every day). Tabbing past with a keyboard saves nothing. To clear a time, use the picker's own clear. *Undo:* `TimeTile`.
+41. **Compact layout:** times, numbers and steppers sit side by side in tiles (three across, or two with a stepper); units go in brackets ("Weight (kg)", "FDE (hrs)"); meals are one row each with an inline segmented choice, with the note field only after a meal is chosen; each card shows a tally of filled habits ("3/8"), which counts entries and has nothing to do with the score.
+42. **The habit tidy is applied once by the app**, through the same column grants Settings uses (labels, sections, order, units, `show_when`, archive, insert), not by SQL against the live project (rule 2). It runs after the first successful load, stops at the first error and shows it in the sync chip, and its last step adds HIIT, which marks it done. The changes: Morning sunlight → Sunlight, Stretching → Bed stretching, Running → Run, Focused · FDE/HexaHang/other → FDE/HexaHang/Other, with units "hrs"; Food → Nutrition (ticks above the meals, Water last); Work & learning → Productivity; Face exercises and Vocal training move to Training; Weight sits beside the sleep times; new **HIIT** (Training) and **HH Socials** (Productivity, hours); archived: Vitamins, Mobility and the eight "More" habits (Indoor sport, Energise drill, Music, Post-meal walk, Startup stories, Focus, Productivity, Biggest challenge). Keys never change and day data isn't touched. *Undo:* Settings → Archived → unarchive; rename in Settings.
+43. **Scoring is unchanged, so check this:** HIIT and HH Socials don't score yet (new habits never do), and slot 5's "Terrace or mobility" now effectively means Terrace, since Mobility is archived. The owner said he'll decide on points separately; that's a `revise_rule` through a Claude chat with the Supabase connector (CLAUDE.md, "Changing scoring").
+44. **Haptics:** a light tap on toggles: `navigator.vibrate` on Android, and on iPhone (iOS 18+) the known trick of toggling a hidden switch-style checkbox. Unsupported devices do nothing. *Undo:* `src/lib/haptics.ts`.
+45. **A rendering error now shows a full-screen message** with the error text, Reload and Sign out, instead of a blank page (rule 6).
+
 ## 8 Dec 2026: sign-in help after "invalid credentials"
 
 34. **The owner's first sign-in failed with "Invalid login credentials".** Supabase gives that only when no user in the project matches the email and password; a bad key or an unconfirmed user gives a different message, so the app was reaching the right project. Build sessions can't see the project's users (rule 2), so the sign-in screen now names the project it signs in to, has a Show password toggle, turns off autocorrect on both fields, and under that error explains the usual causes (a typo, a user in another project, or an invited user who has no password yet). *Undo:* `src/screens/SignIn.tsx`.
@@ -22,7 +38,7 @@ Ticked items were checked in this build session: by unit tests, the SQL suite, C
 - [x] History shows the last 30 days, with unlogged past days in red.
 - [x] Settings can rename, reorder, move to More, archive, and add every habit type; new habits appear on Today without a deploy (they're rows in `habits`, read at start-up and updated in place).
 - [x] Settings shows the version and the build time in IST (`Version abc1234 · built 08 Dec 2026, 18:05 IST`).
-- [x] No horizontal scrolling at 375 px (checked on every screenshot); light and dark both readable (all text at least 4.5:1).
+- [x] No horizontal scrolling at 375 px (checked on every screenshot); readable (all text at least 4.5:1). Dark only since the owner's 8 Dec request (decision 35).
 - [x] CI is green, and the repo holds no secrets or personal data (only the public URL and publishable key; fixtures are made up).
 
 ## 8 Dec 2026: M4 (polish and accessibility)

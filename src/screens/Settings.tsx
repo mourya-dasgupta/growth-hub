@@ -1,9 +1,11 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { Archive, ArchiveRestore, ChevronDown, ChevronUp } from 'lucide-react';
+import { useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import type { Habit, InputType, Polarity } from '../types';
 import { groupSections, reorder } from '../lib/habits';
 import { formatPoints, rulesOn } from '../lib/meter';
 import { ADDABLE_TYPES, buildHabit, EMPTY_FORM, type HabitForm } from '../lib/newHabit';
 import { getStore, useApp } from '../lib/store';
+import { sectionTheme } from '../lib/theme';
 import { versionLine } from '../lib/version';
 import { SyncChip } from '../components/SyncChip';
 
@@ -22,14 +24,14 @@ export function Settings({ today, updateChip }: { today: string; updateChip?: Re
   const s = useApp();
   return (
     <>
-      <div className="day-row">
+      <div className="page-head">
         <h1 className="page-title">Settings</h1>
         <SyncChip />
       </div>
       <HabitsEditor habits={s.habits} />
       <AddHabit habits={s.habits} />
       <Scoring today={today} />
-      <section className="set-section" aria-labelledby="account-h">
+      <section className="set-card" aria-labelledby="account-h">
         <h2 id="account-h">Account</h2>
         <p className="note">Signed in as {s.email}</p>
         <div>
@@ -58,16 +60,24 @@ export function Settings({ today, updateChip }: { today: string; updateChip?: Re
 
 // ---- Habits ---------------------------------------------------------------
 
+function themeVars(section: string): CSSProperties {
+  const t = sectionTheme(section);
+  return { '--hue': t.hue, '--hue-2': t.hue2 } as CSSProperties;
+}
+
 function HabitsEditor({ habits }: { habits: Habit[] }) {
   const active = groupSections(habits.filter((h) => !h.archived));
   const archived = habits.filter((h) => h.archived).sort((a, b) => a.label.localeCompare(b.label));
   return (
-    <section className="set-section" aria-labelledby="habits-h">
+    <section className="set-card" aria-labelledby="habits-h">
       <h2 id="habits-h">Habits</h2>
-      <p className="note">Tap a name to rename it. Labels are free to change; saved data stays attached.</p>
+      <p className="note">Tap a name to rename it. Saved data stays attached.</p>
       {active.map((sec) => (
-        <div className="set-group" key={sec.name}>
-          <h3>{sec.name}</h3>
+        <div className="set-group" key={sec.name} style={themeVars(sec.name)}>
+          <h3>
+            <span className="swatch" aria-hidden="true" />
+            {sec.name}
+          </h3>
           {sec.habits.map((h, i) => (
             <HabitRow key={h.id} habit={h} section={sec.habits} first={i === 0} last={i === sec.habits.length - 1} />
           ))}
@@ -80,12 +90,18 @@ function HabitsEditor({ habits }: { habits: Habit[] }) {
             <div className="habit-row" key={h.id}>
               <span className="habit-name">
                 {h.label}
-                <span className="faint">
+                <span className="kind">
                   {h.section} · {TYPE_LABEL[h.input_type]}
                 </span>
               </span>
-              <button type="button" className="btn btn-small" onClick={() => void getStore().updateHabit(h.id, { archived: false })}>
-                Unarchive
+              <button
+                type="button"
+                className="icon-btn press"
+                aria-label={`Unarchive ${h.label}`}
+                title="Unarchive"
+                onClick={() => void getStore().updateHabit(h.id, { archived: false })}
+              >
+                <ArchiveRestore size={18} />
               </button>
             </div>
           ))}
@@ -160,32 +176,24 @@ function HabitRow({ habit, section, first, last }: { habit: Habit; section: Habi
     <div className="habit-row">
       <button type="button" className="habit-name" onClick={() => setEditing(true)} aria-label={`Rename ${habit.label}`}>
         {habit.label}
-        <span className="faint">{TYPE_LABEL[habit.input_type]}</span>
+        <span className="kind">{TYPE_LABEL[habit.input_type]}</span>
       </button>
       <span className="habit-actions">
-        <button
-          type="button"
-          className={`switch ${habit.placement}`}
-          disabled={busy}
-          aria-label={`${habit.label}: ${habit.placement === 'daily' ? 'on the daily list; move to More' : 'under More; move to the daily list'}`}
-          onClick={() => void run(() => store.updateHabit(habit.id, { placement: habit.placement === 'daily' ? 'more' : 'daily' }))}
-        >
-          {habit.placement === 'daily' ? 'Daily' : 'More'} ⇄
+        <button type="button" className="icon-btn press" aria-label={`Move ${habit.label} up`} disabled={busy || first} onClick={() => void move(-1)}>
+          <ChevronUp size={18} />
         </button>
-        <button type="button" className="icon-btn" aria-label={`Move ${habit.label} up`} disabled={busy || first} onClick={() => void move(-1)}>
-          ▲
-        </button>
-        <button type="button" className="icon-btn" aria-label={`Move ${habit.label} down`} disabled={busy || last} onClick={() => void move(1)}>
-          ▼
+        <button type="button" className="icon-btn press" aria-label={`Move ${habit.label} down`} disabled={busy || last} onClick={() => void move(1)}>
+          <ChevronDown size={18} />
         </button>
         <button
           type="button"
-          className="btn btn-small"
+          className="icon-btn press"
           disabled={busy}
           aria-label={`Archive ${habit.label}`}
+          title="Archive"
           onClick={() => void run(() => store.updateHabit(habit.id, { archived: true }))}
         >
-          Archive
+          <Archive size={18} />
         </button>
       </span>
     </div>
@@ -227,7 +235,7 @@ function AddHabit({ habits }: { habits: Habit[] }) {
   const needsRange = f.type === 'number' || f.type === 'stepper' || f.type === 'rating';
 
   return (
-    <section className="set-section" aria-labelledby="add-h">
+    <section className="set-card" aria-labelledby="add-h">
       <h2 id="add-h">Add habit</h2>
       <form className="form-grid" onSubmit={submit}>
         <div className="field">
@@ -267,7 +275,7 @@ function AddHabit({ habits }: { habits: Habit[] }) {
           <span className="label" id="add-type">
             Type
           </span>
-          <div className="seg-buttons" role="group" aria-labelledby="add-type">
+          <div className="pills" role="group" aria-labelledby="add-type">
             {ADDABLE_TYPES.map((t) => (
               <button key={t} type="button" aria-pressed={f.type === t} onClick={() => set({ type: t })}>
                 {TYPE_LABEL[t]}
@@ -336,7 +344,7 @@ function AddHabit({ habits }: { habits: Habit[] }) {
           <span className="label" id="add-pol">
             Counts as
           </span>
-          <div className="seg-buttons" role="group" aria-labelledby="add-pol">
+          <div className="pills" role="group" aria-labelledby="add-pol">
             {(['good', 'neutral', 'bad'] as Polarity[]).map((p) => (
               <button key={p} type="button" aria-pressed={f.polarity === p} onClick={() => set({ polarity: p })}>
                 {p === 'good' ? 'Good' : p === 'bad' ? 'Bad' : 'Neutral'}
@@ -344,7 +352,7 @@ function AddHabit({ habits }: { habits: Habit[] }) {
             ))}
           </div>
         </div>
-        <p className="note">New habits go on the daily list and aren’t scored.</p>
+        <p className="note">New habits appear on Today straight away and aren’t scored.</p>
         {message && (
           <p className={message.startsWith('Added') ? 'note' : 'error-text'} role="status">
             {message}
@@ -367,7 +375,7 @@ function Scoring({ today }: { today: string }) {
   const rules = rulesOn(s.rules, today).sort((a, b) => a.meter_slot - b.meter_slot || a.label.localeCompare(b.label));
   const slots = [...new Set(rules.map((r) => r.meter_slot))];
   return (
-    <section className="set-section" aria-labelledby="scoring-h">
+    <section className="set-card" aria-labelledby="scoring-h">
       <h2 id="scoring-h">Scoring</h2>
       <div>
         {slots.map((slot) => (
