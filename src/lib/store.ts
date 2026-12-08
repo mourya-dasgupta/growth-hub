@@ -62,6 +62,8 @@ export class Store {
   private api: Api | null;
   private storage: Storage;
   readonly syncer: Syncer;
+  /** Dates whose row changed while a refresh was loading; the refresh must not overwrite them. */
+  private touchedDuringRefresh: Set<string> | null = null;
   state: AppState;
 
   constructor(api: Api | null, storage: Storage = window.localStorage) {
@@ -134,6 +136,7 @@ export class Store {
   }
 
   private applyRow(date: string, row: DayRow | null) {
+    this.touchedDuringRefresh?.add(date);
     const days = { ...this.state.days };
     if (row) days[date] = row;
     else delete days[date];
@@ -182,6 +185,16 @@ export class Store {
     const api = this.api;
     if (!api) return;
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const touched = new Set<string>();
+    this.touchedDuringRefresh = touched;
+    try {
+      await this.load(api, tz, touched);
+    } finally {
+      if (this.touchedDuringRefresh === touched) this.touchedDuringRefresh = null;
+    }
+  }
+
+  private async load(api: Api, tz: string, touched: Set<string>): Promise<void> {
     const boot = await api.bootstrap(tz);
     if (!boot.ok) return this.loadFailed(boot.error);
     const today = localDate();
@@ -198,6 +211,12 @@ export class Store {
     // Keep older rows fetched one by one; the range replaces everything inside it.
     for (const [d, r] of Object.entries(this.state.days)) if (d < from) days[d] = r;
     for (const r of [...latest.value, ...range.value]) days[r.log_date] = r;
+    // A save that finished while this was loading is newer than what was loaded.
+    for (const d of touched) {
+      const current = this.state.days[d];
+      if (current) days[d] = current;
+      else delete days[d];
+    }
     this.set({
       phase: 'ready',
       habits: habits.value,

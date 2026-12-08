@@ -67,48 +67,45 @@ export function TimeInput({ habit, value, onSave, suggestion }: InputProps & { s
     />
   );
 
+  // One structure in every state, so the native picker is never remounted while open.
+  const filled = !!(saved || draft);
   return (
     <div className="row">
       <span className="row-label">{habit.label}</span>
       <span className="row-control">
-        {saved || draft ? (
-          <>
-            <span className="overlay-wrap">
-              <span className="chip time-value good">{shown || '--:--'}</span>
-              {picker}
+        {!filled && suggestion && (
+          <button
+            type="button"
+            className="chip suggest"
+            aria-label={`Save ${habit.label} as ${suggestion}`}
+            onClick={() => onSave(suggestion)}
+          >
+            {suggestion} ✓
+          </button>
+        )}
+        <span className="overlay-wrap">
+          {filled ? (
+            <span className="chip time-value good">{shown || '--:--'}</span>
+          ) : (
+            <span className="btn-link" aria-hidden="true">
+              {suggestion ? 'change' : 'set'}
             </span>
-            <button
-              type="button"
-              className="clear-btn"
-              aria-label={`Clear ${habit.label}`}
-              onClick={() => {
-                cancel();
-                setDraft(null);
-                onSave(null);
-              }}
-            >
-              ×
-            </button>
-          </>
-        ) : (
-          <>
-            {suggestion && (
-              <button
-                type="button"
-                className="chip suggest"
-                aria-label={`Save ${habit.label} as ${suggestion}`}
-                onClick={() => onSave(suggestion)}
-              >
-                {suggestion} ✓
-              </button>
-            )}
-            <span className="overlay-wrap">
-              <span className="btn-link" aria-hidden="true">
-                {suggestion ? 'change' : 'set'}
-              </span>
-              {picker}
-            </span>
-          </>
+          )}
+          {picker}
+        </span>
+        {filled && (
+          <button
+            type="button"
+            className="clear-btn"
+            aria-label={`Clear ${habit.label}`}
+            onClick={() => {
+              cancel();
+              setDraft(null);
+              onSave(null);
+            }}
+          >
+            ×
+          </button>
         )}
       </span>
     </div>

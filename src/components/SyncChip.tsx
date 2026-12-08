@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { errorLines, getStore, syncChip, useApp } from '../lib/store';
 import { describe } from '../lib/errors';
 import { formatIST } from '../lib/version';
@@ -6,13 +6,31 @@ import { formatIST } from '../lib/version';
 export function SyncChip() {
   const s = useApp();
   const [open, setOpen] = useState(false);
+  const chipRef = useRef<HTMLButtonElement>(null);
   const chip = syncChip(s);
   return (
     <>
-      <button type="button" className={`sync-chip sync-${chip.kind}`} onClick={() => setOpen(true)} aria-live="polite">
+      <button
+        ref={chipRef}
+        type="button"
+        className={`sync-chip sync-${chip.kind}`}
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-label={`Sync: ${chip.text}. Show details`}
+      >
         {chip.text}
       </button>
-      {open && <SyncSheet onClose={() => setOpen(false)} />}
+      <span className="sr-only" role="status">
+        {chip.kind === 'error' ? 'A save failed. Open sync details.' : ''}
+      </span>
+      {open && (
+        <SyncSheet
+          onClose={() => {
+            setOpen(false);
+            chipRef.current?.focus();
+          }}
+        />
+      )}
     </>
   );
 }
@@ -23,6 +41,19 @@ function SyncSheet({ onClose }: { onClose: () => void }) {
   const lines = errorLines(s);
   const blocked = s.sync.halted === 'blocked' ? s.sync.queue[0] : undefined;
   const n = s.sync.queue.length;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseRef.current();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
   return (
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sync-title" onClick={(e) => e.stopPropagation()}>
@@ -74,7 +105,7 @@ function SyncSheet({ onClose }: { onClose: () => void }) {
               Clear errors
             </button>
           )}
-          <button type="button" className="btn btn-primary" onClick={onClose}>
+          <button ref={closeRef} type="button" className="btn btn-primary" onClick={onClose}>
             Close
           </button>
         </div>

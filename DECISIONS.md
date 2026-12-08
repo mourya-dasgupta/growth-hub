@@ -4,6 +4,13 @@ Newest first. Each entry says what was decided, why, and how to undo it. Dates a
 
 **Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
 
+## 8 Dec 2026: M4 (polish and accessibility)
+
+30. **Contrast:** every text colour in both themes is at least 4.5:1 against its background (WCAG AA); the light theme's green, red, blue and faint grey were darkened to get there.
+31. **The weekday scales with the screen** (20–30 px) so WEDNESDAY fits at 375 px with the date arrows.
+32. **Fixed before release:** the native time picker was remounted (and closed on iPhone) as soon as its value changed; and a refresh that started before a save finished could overwrite the newer row. Both have tests.
+33. **The sync details sheet** takes focus when opened, closes with Escape, and returns focus to the chip. A failed save is also announced to screen readers.
+
 ## 8 Dec 2026: M3 (History and Settings)
 
 26. **History:** the 30 days ending today. A day with edits still waiting shows "waiting"; a past day the app has no data for yet (never loaded online) shows "?" rather than a false "not logged". The streak counts back from today, or from yesterday while today isn't logged; a streak that reaches the oldest loaded day shows as "35+".

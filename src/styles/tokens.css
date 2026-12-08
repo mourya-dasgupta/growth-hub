@@ -8,7 +8,7 @@
   --line: #33383e;
   --text: #e8eaed;
   --text-dim: #9aa1a9;
-  --text-faint: #6b727a;
+  --text-faint: #858c94;
 
   --accent: #3ecf8e;
   --accent-ink: #0c2a1c;
@@ -43,15 +43,15 @@
     --line: #d5d9dd;
     --text: #15181b;
     --text-dim: #555c64;
-    --text-faint: #7d848c;
+    --text-faint: #646b73;
 
-    --accent: #12965c;
+    --accent: #0e7a4b;
     --accent-ink: #ffffff;
-    --accent-soft: rgba(18, 150, 92, 0.12);
-    --warn: #d33a2c;
+    --accent-soft: rgba(14, 122, 75, 0.12);
+    --warn: #bf3427;
     --warn-ink: #ffffff;
     --warn-soft: rgba(211, 58, 44, 0.1);
-    --blue: #1f6fd1;
+    --blue: #1a62bb;
     --blue-soft: rgba(31, 111, 209, 0.1);
   }
 }
