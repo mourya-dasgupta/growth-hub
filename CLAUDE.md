@@ -46,7 +46,29 @@ pip install -r supabase/tests/requirements.txt
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres pytest -q supabase/tests
 ```
 
-The app commands (`npm run dev`, `npm test`, `npm run build`) are yours to set up in M1; list them here when they exist.
+App (Node 22):
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run typecheck && npm run lint && npm test && npm run build
+```
+
+Screenshots with made-up data (needs the build, and Playwright, which the cloud machine has):
+
+```bash
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres python scripts/make-fixtures.py
+```
+
+```bash
+npm run build && node scripts/screenshots.mjs
+```
 
 ## Changing scoring
 

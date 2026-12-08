@@ -2,12 +2,34 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
   pull_request:
+  workflow_dispatch:
 
-# M1 adds the app jobs (typecheck, lint, unit tests, build) and the GitHub Pages
-# deploy job, which must depend on every check here.
+permissions:
+  contents: read
+
 jobs:
+  app:
+    name: App (typecheck, lint, unit tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Upload the site for GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
   database:
     name: Database tests
     runs-on: ubuntu-latest
@@ -26,9 +48,44 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r supabase/tests/requirements.txt
       - run: pytest -q supabase/tests
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [app, database]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Check the live site serves this build
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+          SHA: ${{ github.sha }}
+        run: |
+          short="${SHA:0:7}"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o page.html -w '%{http_code}' "${URL}?check=${short}-${i}" || true)
+            if [ "$code" = "200" ] && grep -q '<div id="root">' page.html && grep -q "content=\"${short}\"" page.html; then
+              echo "Live: HTTP 200, root element present, build ${short}."
+              exit 0
+            fi
+            echo "Attempt ${i}: HTTP ${code}; waiting for build ${short}..."
+            sleep 10
+          done
+          echo "The live URL did not serve build ${short} with HTTP 200 and the root element."
+          exit 1

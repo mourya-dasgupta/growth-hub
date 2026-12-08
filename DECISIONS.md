@@ -4,6 +4,21 @@ Newest first. Each entry says what was decided, why, and how to undo it. Dates a
 
 **Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
 
+## 8 Dec 2026: Phase 1 build (M1)
+
+12. **Each milestone reaches `main` by a fast-forward push from the build branch, after CI passes there.** The owner asked for M1 live on GitHub Pages without being asked anything, and the deploy runs only from `main`. CI now also runs on `claude/**` branches so a commit is checked before it reaches `main`. *Undo:* protect `main` and merge through pull requests instead.
+13. **TypeScript 6.0, not 7.** TypeScript 7 is the current release, but typescript-eslint supports only up to 6.0, and the spec asks for lint in CI. *Undo:* move to 7 when typescript-eslint supports it.
+14. **The offline queue came with M1.** Every edit already goes through `gh:queue:v1` and the sync engine, because a "save while online" path would have been thrown away a milestone later. *Undo:* none needed.
+15. **Errors other than 22023, 23514, 28000, network and 5xx stop the queue** (42501 included) and show in full under the sync chip, with "Try again now" and "Discard that edit". SPEC says "don't retry" for 42501; stopping rather than dropping keeps the rule that an edit is never lost silently. *Undo:* classify 42501 as `drop` in `src/lib/errors.ts`.
+16. **A missing session counts as not signed in (28000).** Signed out, PostgREST runs as `anon`, which can't execute `set_entry` and would answer 42501. The app checks for a session before sending, and treats PostgREST's JWT errors (PGRST301–303, HTTP 401) the same way. *Undo:* `src/lib/api.ts` `send()` and `classify()`.
+17. **The default day type is saved whenever a day has none at its first non-clearing edit** (not only a day with no row), and the day type can't be cleared from the app, only changed. *Undo:* `Store.setEntry` in `src/lib/store.ts`.
+18. **Bad-polarity colour:** a ticked bad check, a selected bad rating, and a filled bad number or stepper use the warning colour. "High" isn't defined further. Neutral selects and the "Worked on" chips use the plain/accent styles. *Undo:* `.bad` styles in `src/styles/app.css`.
+19. **Day type labels are short on the control** (WFH · Weekend · Field · Sick · Vac) to fit 375 px; screen readers get the full names. The saved values are the full ones.
+20. **Stepper: − at the minimum clears the value**, and − is disabled when empty. **Time:** a saved time shows as a chip that opens the native picker when tapped, with × to clear.
+21. **Offline cache:** habits, rules, the last 35 days and the 14 most recent rows (`gh:cache:v1`), a superset of SPEC's "last 14 day rows", so History also works offline without calling an unfetched day "not logged".
+22. **Screenshots and fixtures come from the real migration.** `scripts/make-fixtures.py` scores made-up days in a throwaway local Postgres; `scripts/screenshots.mjs` serves the built app with every Supabase request answered from that file. Nothing touches the live project.
+23. **The deploy check also confirms the build:** the live page must return 200, contain `<div id="root">` and carry `<meta name="build">` with this commit's short SHA (retried for up to 5 minutes while Pages updates).
+
 ## 8 Dec 2026: starting v2
 
 1. **Supabase, not Notion, Obsidian or NotebookLM.** A web page can write to Supabase directly, with sign-in and row level security. NotebookLM and Obsidian can't act as a database behind a web page, and Notion would need a server to hold its secret key. Free plan, Mumbai region. *Undo:* the data exports as SQL or CSV.

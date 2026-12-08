@@ -1,0 +1,1999 @@
+{
+ "habits": [
+  {
+   "id": "7795ae07-5f0f-4f92-8b9b-0bcfafd142d8",
+   "key": "sleep_time",
+   "step": null,
+   "unit": null,
+   "label": "Slept at",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "time",
+   "sort_order": 100
+  },
+  {
+   "id": "89da64a8-95e5-4194-b652-fcc1ed83c0ef",
+   "key": "wake_time",
+   "step": null,
+   "unit": null,
+   "label": "Woke at",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "time",
+   "sort_order": 110
+  },
+  {
+   "id": "72afb784-8280-4bee-8750-c344a078b594",
+   "key": "sleep_quality",
+   "step": 1,
+   "unit": null,
+   "label": "Sleep quality",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 5,
+   "min_value": 1,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "rating",
+   "sort_order": 120
+  },
+  {
+   "id": "957febc3-927e-438d-b7eb-e4617f0372bc",
+   "key": "weight_kg",
+   "step": 0.1,
+   "unit": "kg",
+   "label": "Weight",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": 250,
+   "min_value": 30,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "number",
+   "sort_order": 130
+  },
+  {
+   "id": "77422cd5-35b6-40c4-8f0c-db826381a2d8",
+   "key": "morning_sunlight",
+   "step": null,
+   "unit": null,
+   "label": "Morning sunlight",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 140
+  },
+  {
+   "id": "a5d96694-a3f8-41b9-a312-3548ed6e3722",
+   "key": "stretching",
+   "step": null,
+   "unit": null,
+   "label": "Stretching",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 150
+  },
+  {
+   "id": "107bbaed-8193-47cc-a836-7daede9e7897",
+   "key": "meditation",
+   "step": null,
+   "unit": null,
+   "label": "Meditation",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 160
+  },
+  {
+   "id": "770f23f5-c5c1-46a3-b0c0-01de6b9177ab",
+   "key": "deep_breathing",
+   "step": null,
+   "unit": null,
+   "label": "Deep breathing",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 170
+  },
+  {
+   "id": "8e4efcb9-a054-4e98-8001-263ec2229890",
+   "key": "vitamins",
+   "step": null,
+   "unit": null,
+   "label": "Vitamins",
+   "options": null,
+   "section": "Morning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 180
+  },
+  {
+   "id": "c340a907-6e58-46e9-8f40-8f62db03fdd0",
+   "key": "gym",
+   "step": null,
+   "unit": null,
+   "label": "Gym",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 200
+  },
+  {
+   "id": "5d98d71a-d357-4aed-923e-d7cab5cc3465",
+   "key": "running",
+   "step": null,
+   "unit": null,
+   "label": "Running",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 210
+  },
+  {
+   "id": "dfa51338-f700-45bf-98cb-46a214125859",
+   "key": "football",
+   "step": null,
+   "unit": null,
+   "label": "Football",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 220
+  },
+  {
+   "id": "e5b7af44-8ec5-44c1-b191-99fb1fd7a16c",
+   "key": "terrace_workout",
+   "step": null,
+   "unit": null,
+   "label": "Terrace workout",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 230
+  },
+  {
+   "id": "4c60bbc6-58f6-4e48-884d-2ee30741e152",
+   "key": "mobility",
+   "step": null,
+   "unit": null,
+   "label": "Mobility",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 240
+  },
+  {
+   "id": "af32cdee-b72b-4326-a85c-b8a378c5be63",
+   "key": "muscle_focus",
+   "step": null,
+   "unit": null,
+   "label": "Worked on",
+   "options": [
+    "Chest",
+    "Back",
+    "Shoulders",
+    "Arms",
+    "Biceps",
+    "Triceps",
+    "Legs",
+    "Abs",
+    "Core",
+    "Cardio",
+    "Rope",
+    "Full Body",
+    "Knees"
+   ],
+   "section": "Training",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": [
+    "gym",
+    "running",
+    "football",
+    "terrace_workout",
+    "mobility",
+    "indoor_sport",
+    "energise_drill"
+   ],
+   "input_type": "multi",
+   "sort_order": 250
+  },
+  {
+   "id": "78ff45ac-64d3-4cca-aef5-2057c0a4c699",
+   "key": "workout_min",
+   "step": 15,
+   "unit": "min",
+   "label": "Workout",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 600,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": [
+    "gym",
+    "running",
+    "football",
+    "terrace_workout",
+    "mobility",
+    "indoor_sport",
+    "energise_drill"
+   ],
+   "input_type": "stepper",
+   "sort_order": 260
+  },
+  {
+   "id": "fd43dc58-1be9-472a-abbc-59bd32171530",
+   "key": "distance_km",
+   "step": 0.1,
+   "unit": "km",
+   "label": "Distance",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 100,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": [
+    "running"
+   ],
+   "input_type": "number",
+   "sort_order": 270
+  },
+  {
+   "id": "c5d61863-920c-49bf-92b7-de8c2c2a6cd5",
+   "key": "indoor_sport",
+   "step": null,
+   "unit": null,
+   "label": "Indoor sport",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 280
+  },
+  {
+   "id": "4c64a9f3-4be2-4fe1-bc0c-59c720330cbc",
+   "key": "energise_drill",
+   "step": null,
+   "unit": null,
+   "label": "Energise drill",
+   "options": null,
+   "section": "Training",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 290
+  },
+  {
+   "id": "ee95f336-f171-4b38-ba1e-fed398b1cca4",
+   "key": "face_exercises",
+   "step": null,
+   "unit": null,
+   "label": "Face exercises",
+   "options": null,
+   "section": "Practice",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 300
+  },
+  {
+   "id": "6b590e40-6b11-4335-aaca-80720abc797d",
+   "key": "vocal_training",
+   "step": null,
+   "unit": null,
+   "label": "Vocal training",
+   "options": null,
+   "section": "Practice",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 310
+  },
+  {
+   "id": "4b1bd8a6-cd67-4897-a510-dde10ee4d225",
+   "key": "music",
+   "step": null,
+   "unit": null,
+   "label": "Music",
+   "options": null,
+   "section": "Practice",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 320
+  },
+  {
+   "id": "48a6072e-3a24-4f59-a44c-97b084de877c",
+   "key": "breakfast",
+   "step": null,
+   "unit": null,
+   "label": "Breakfast",
+   "options": [
+    "Skipped",
+    "Light",
+    "Normal",
+    "Heavy"
+   ],
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "select",
+   "sort_order": 400
+  },
+  {
+   "id": "4ee449f9-b62b-46cb-8b2b-25b167ef77a0",
+   "key": "breakfast_note",
+   "step": null,
+   "unit": null,
+   "label": "Breakfast note",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": [
+    "breakfast"
+   ],
+   "input_type": "text",
+   "sort_order": 405
+  },
+  {
+   "id": "c0f3bf09-4039-42fc-bc59-deaf074f1190",
+   "key": "lunch",
+   "step": null,
+   "unit": null,
+   "label": "Lunch",
+   "options": [
+    "Skipped",
+    "Light",
+    "Normal",
+    "Heavy"
+   ],
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "select",
+   "sort_order": 410
+  },
+  {
+   "id": "a82b2815-39c3-4aa3-a8be-a62f2b5ce854",
+   "key": "lunch_note",
+   "step": null,
+   "unit": null,
+   "label": "Lunch note",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": [
+    "lunch"
+   ],
+   "input_type": "text",
+   "sort_order": 415
+  },
+  {
+   "id": "2ce5099b-e996-47b7-bcc6-5f6389abb34c",
+   "key": "dinner",
+   "step": null,
+   "unit": null,
+   "label": "Dinner",
+   "options": [
+    "Skipped",
+    "Light",
+    "Normal",
+    "Heavy"
+   ],
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "select",
+   "sort_order": 420
+  },
+  {
+   "id": "65795c6c-929f-4d2e-8a19-a86c680164e6",
+   "key": "dinner_note",
+   "step": null,
+   "unit": null,
+   "label": "Dinner note",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": [
+    "dinner"
+   ],
+   "input_type": "text",
+   "sort_order": 425
+  },
+  {
+   "id": "96c335e7-0dd6-4762-b597-bdba1e31453b",
+   "key": "protein_goal",
+   "step": null,
+   "unit": null,
+   "label": "Protein goal",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 430
+  },
+  {
+   "id": "53777f0e-8233-494d-bb51-1f3182fb16c4",
+   "key": "sugar_free",
+   "step": null,
+   "unit": null,
+   "label": "Sugar free",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 440
+  },
+  {
+   "id": "c41181dc-d134-45c2-baa2-a4194af781e8",
+   "key": "dairy_free",
+   "step": null,
+   "unit": null,
+   "label": "Dairy free",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 450
+  },
+  {
+   "id": "08a85758-bd03-4e97-ab00-dc04948360ae",
+   "key": "veg_day",
+   "step": null,
+   "unit": null,
+   "label": "Veg day",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 460
+  },
+  {
+   "id": "71aa6768-dc7f-407f-9ce3-ea2134758fc7",
+   "key": "caffeine",
+   "step": null,
+   "unit": null,
+   "label": "Caffeine",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 470
+  },
+  {
+   "id": "e46fbc3f-6cf3-452f-9e07-ec545c35fffa",
+   "key": "junk_food",
+   "step": null,
+   "unit": null,
+   "label": "Junk food",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "bad",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 480
+  },
+  {
+   "id": "445d663d-0899-442f-9d76-2aac5610d0e2",
+   "key": "alcohol",
+   "step": null,
+   "unit": null,
+   "label": "Alcohol",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "bad",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 490
+  },
+  {
+   "id": "fb8751b7-75bf-4cd5-ba1b-62ac2f550717",
+   "key": "water_l",
+   "step": 0.25,
+   "unit": "L",
+   "label": "Water",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 10,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "stepper",
+   "sort_order": 495
+  },
+  {
+   "id": "6a7b107f-b240-4334-9bac-285174a83903",
+   "key": "post_meal_walk",
+   "step": null,
+   "unit": null,
+   "label": "Post-meal walk",
+   "options": null,
+   "section": "Food",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 498
+  },
+  {
+   "id": "e536e988-0b41-4e0f-a429-741f4724469a",
+   "key": "focus_fde_hrs",
+   "step": 0.5,
+   "unit": "h",
+   "label": "Focused \u00b7 FDE",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 16,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "stepper",
+   "sort_order": 500
+  },
+  {
+   "id": "7b19ff5c-1a81-44f3-a652-a18ae55d7c2e",
+   "key": "focus_hexahang_hrs",
+   "step": 0.5,
+   "unit": "h",
+   "label": "Focused \u00b7 HexaHang",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 16,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "stepper",
+   "sort_order": 510
+  },
+  {
+   "id": "281cf21a-90d0-43b9-b558-3b0f27c04c28",
+   "key": "focus_other_hrs",
+   "step": 0.5,
+   "unit": "h",
+   "label": "Focused \u00b7 other",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 16,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "stepper",
+   "sort_order": 520
+  },
+  {
+   "id": "a9f37781-b53a-451f-b8ea-e1a0b89918c5",
+   "key": "coding",
+   "step": null,
+   "unit": null,
+   "label": "Coding",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 530
+  },
+  {
+   "id": "84ec12ef-b6e6-4489-bda5-8aa21535da25",
+   "key": "book_reading",
+   "step": null,
+   "unit": null,
+   "label": "Book reading",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 540
+  },
+  {
+   "id": "0d45fca8-0a1d-4e40-8a7b-83a7776cb0d9",
+   "key": "podcast",
+   "step": null,
+   "unit": null,
+   "label": "Podcast",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 550
+  },
+  {
+   "id": "eb589fcf-5cb6-4f6b-af1c-b72c04e964c3",
+   "key": "personal_post",
+   "step": null,
+   "unit": null,
+   "label": "Personal post",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 560
+  },
+  {
+   "id": "b49483c2-f18f-4fa7-9cb7-7fdaf7ad4cde",
+   "key": "business_post",
+   "step": null,
+   "unit": null,
+   "label": "Business post",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 570
+  },
+  {
+   "id": "6e9d893e-52ed-4f5b-a331-4ffac9c85cd9",
+   "key": "social_min",
+   "step": 1,
+   "unit": "min",
+   "label": "Social media",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "bad",
+   "max_value": 1440,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "number",
+   "sort_order": 580
+  },
+  {
+   "id": "c3d1c125-a690-417e-9e04-1600a7dbc691",
+   "key": "startup_stories",
+   "step": null,
+   "unit": null,
+   "label": "Startup stories",
+   "options": null,
+   "section": "Work & learning",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 590
+  },
+  {
+   "id": "1e0ec8f1-c134-4f3d-82ff-45f604615ce7",
+   "key": "mood",
+   "step": 1,
+   "unit": null,
+   "label": "Mood",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 5,
+   "min_value": 1,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "rating",
+   "sort_order": 600
+  },
+  {
+   "id": "0333e4f4-4f67-44cf-8202-dffe6fc98325",
+   "key": "energy",
+   "step": 1,
+   "unit": null,
+   "label": "Energy",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 5,
+   "min_value": 1,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "rating",
+   "sort_order": 610
+  },
+  {
+   "id": "3a91604c-48ff-4355-a73b-1c567649fcfc",
+   "key": "stress",
+   "step": 1,
+   "unit": null,
+   "label": "Stress",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "bad",
+   "max_value": 5,
+   "min_value": 1,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "rating",
+   "sort_order": 620
+  },
+  {
+   "id": "19031d1b-ff23-4fb3-b201-8cb25683dc3c",
+   "key": "steps",
+   "step": 1,
+   "unit": "steps",
+   "label": "Steps",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 100000,
+   "min_value": 0,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "number",
+   "sort_order": 630
+  },
+  {
+   "id": "c910e934-da30-4dae-bc66-ee0d94315473",
+   "key": "nap",
+   "step": null,
+   "unit": null,
+   "label": "Nap",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "check",
+   "sort_order": 640
+  },
+  {
+   "id": "c5770c45-e4d2-485e-8de8-1787cd1a13b0",
+   "key": "biggest_win",
+   "step": null,
+   "unit": null,
+   "label": "Biggest win",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "good",
+   "max_value": null,
+   "min_value": null,
+   "placement": "daily",
+   "show_when": null,
+   "input_type": "text",
+   "sort_order": 650
+  },
+  {
+   "id": "1bc109b8-bc0b-4c4d-93b0-f87b5df7a000",
+   "key": "focus_rating",
+   "step": 1,
+   "unit": null,
+   "label": "Focus",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 5,
+   "min_value": 1,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "rating",
+   "sort_order": 660
+  },
+  {
+   "id": "3ccee0b3-6410-4670-a586-8371f8ed90dc",
+   "key": "productivity_rating",
+   "step": 1,
+   "unit": null,
+   "label": "Productivity",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "good",
+   "max_value": 5,
+   "min_value": 1,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "rating",
+   "sort_order": 670
+  },
+  {
+   "id": "bb438f4c-d773-4fa0-94d0-91df806d0e1b",
+   "key": "biggest_challenge",
+   "step": null,
+   "unit": null,
+   "label": "Biggest challenge",
+   "options": null,
+   "section": "Evening",
+   "archived": false,
+   "polarity": "neutral",
+   "max_value": null,
+   "min_value": null,
+   "placement": "more",
+   "show_when": null,
+   "input_type": "text",
+   "sort_order": 680
+  }
+ ],
+ "rules": [
+  {
+   "id": "addec25e-9330-4390-bda8-0e6184b76073",
+   "kind": "time_lte",
+   "label": "Wake by 8:00",
+   "points": 1.0,
+   "threshold": null,
+   "habit_keys": [
+    "wake_time"
+   ],
+   "meter_slot": 1,
+   "at_or_before": "08:00:00",
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "a95843dd-3915-4a45-8c6f-7bc069a560cb",
+   "kind": "any_true",
+   "label": "Morning sunlight",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "morning_sunlight"
+   ],
+   "meter_slot": 2,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "06cf68a7-052c-4027-8d9b-c487288cdcf5",
+   "kind": "any_true",
+   "label": "Stretching",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "stretching"
+   ],
+   "meter_slot": 2,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "c8249a21-4d38-45bc-b7a5-a79fff9555a8",
+   "kind": "any_true",
+   "label": "Deep breathing",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "deep_breathing"
+   ],
+   "meter_slot": 3,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "037ef068-9ad9-41ba-89bb-651ce4df7e8a",
+   "kind": "any_true",
+   "label": "Meditation",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "meditation"
+   ],
+   "meter_slot": 3,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "a7ff56a3-753f-4ce2-87ca-96e014ea7b87",
+   "kind": "any_true",
+   "label": "Trained",
+   "points": 1.0,
+   "threshold": null,
+   "habit_keys": [
+    "gym",
+    "running",
+    "football"
+   ],
+   "meter_slot": 4,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "6549de5d-ffb4-4f71-83ee-1d983ec39d19",
+   "kind": "option_selected",
+   "label": "Knees",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "muscle_focus"
+   ],
+   "meter_slot": 5,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": "Knees",
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "060ca354-e53d-49a1-962a-bcc1daf94491",
+   "kind": "any_true",
+   "label": "Terrace or mobility",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "terrace_workout",
+    "mobility"
+   ],
+   "meter_slot": 5,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "cf18f7de-372c-4e21-9307-5009e83b445a",
+   "kind": "any_true",
+   "label": "Face exercises",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "face_exercises"
+   ],
+   "meter_slot": 6,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "d750b5a8-2997-4226-ba3e-4e7c0b8ea579",
+   "kind": "any_true",
+   "label": "Vocal training",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "vocal_training"
+   ],
+   "meter_slot": 6,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "cc6005e5-d09b-4d5b-a63f-c2d25933fe63",
+   "kind": "any_true",
+   "label": "Protein goal",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "protein_goal"
+   ],
+   "meter_slot": 7,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "a6e01a8f-5465-4d35-9860-a56191806334",
+   "kind": "any_true",
+   "label": "Sugar or dairy free",
+   "points": 0.5,
+   "threshold": null,
+   "habit_keys": [
+    "sugar_free",
+    "dairy_free"
+   ],
+   "meter_slot": 7,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "ffe59339-72bd-413f-ad19-88ec2628a97a",
+   "kind": "any_true",
+   "label": "Book or podcast",
+   "points": 1.0,
+   "threshold": null,
+   "habit_keys": [
+    "book_reading",
+    "podcast"
+   ],
+   "meter_slot": 8,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "f32b2235-5786-4c46-b726-5c36ace63d20",
+   "kind": "sum_gte",
+   "label": "Focused 3h+",
+   "points": 1.0,
+   "threshold": 3,
+   "habit_keys": [
+    "focus_fde_hrs",
+    "focus_hexahang_hrs",
+    "focus_other_hrs"
+   ],
+   "meter_slot": 9,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  },
+  {
+   "id": "05572988-3f8c-4c8f-b3ac-0ce0b23b2312",
+   "kind": "text_present",
+   "label": "Biggest win",
+   "points": 1.0,
+   "threshold": null,
+   "habit_keys": [
+    "biggest_win"
+   ],
+   "meter_slot": 10,
+   "at_or_before": null,
+   "effective_to": null,
+   "option_value": null,
+   "effective_from": "2000-01-01"
+  }
+ ],
+ "days": [
+  {
+   "data": {
+    "gym": true,
+    "breakfast": "Normal",
+    "wake_time": "06:45",
+    "weight_kg": 78.4,
+    "meditation": true,
+    "sleep_time": "23:35",
+    "workout_min": 60,
+    "muscle_focus": [
+     "Legs",
+     "Knees"
+    ],
+    "protein_goal": true,
+    "focus_fde_hrs": 2.5,
+    "sleep_quality": 4,
+    "morning_sunlight": true
+   },
+   "score": 4.0,
+   "day_type": "WFH",
+   "log_date": "2026-12-08",
+   "updated_at": "2026-12-08T07:41:59.305874+00:00",
+   "score_breakdown": [
+    {
+     "met": true,
+     "slot": 1,
+     "label": "Wake by 8:00",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 2,
+     "label": "Morning sunlight",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Stretching",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Deep breathing",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 3,
+     "label": "Meditation",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 4,
+     "label": "Trained",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 5,
+     "label": "Knees",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Terrace or mobility",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Face exercises",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Vocal training",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 7,
+     "label": "Protein goal",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Sugar or dairy free",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 8,
+     "label": "Book or podcast",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 9,
+     "label": "Focused 3h+",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 10,
+     "label": "Biggest win",
+     "points": 1.0
+    }
+   ]
+  },
+  {
+   "data": {
+    "mood": 4,
+    "podcast": true,
+    "running": true,
+    "wake_time": "07:05",
+    "meditation": true,
+    "sleep_time": "23:50",
+    "stretching": true,
+    "sugar_free": true,
+    "biggest_win": "Shipped the onboarding draft",
+    "distance_km": 5.2,
+    "protein_goal": true,
+    "focus_fde_hrs": 3,
+    "deep_breathing": true,
+    "morning_sunlight": true,
+    "focus_hexahang_hrs": 1
+   },
+   "score": 8.0,
+   "day_type": "WFH",
+   "log_date": "2026-12-07",
+   "updated_at": "2026-12-08T07:41:59.336983+00:00",
+   "score_breakdown": [
+    {
+     "met": true,
+     "slot": 1,
+     "label": "Wake by 8:00",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 2,
+     "label": "Morning sunlight",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 2,
+     "label": "Stretching",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 3,
+     "label": "Deep breathing",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 3,
+     "label": "Meditation",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 4,
+     "label": "Trained",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Knees",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Terrace or mobility",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Face exercises",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Vocal training",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 7,
+     "label": "Protein goal",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 7,
+     "label": "Sugar or dairy free",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 8,
+     "label": "Book or podcast",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 9,
+     "label": "Focused 3h+",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 10,
+     "label": "Biggest win",
+     "points": 1.0
+    }
+   ]
+  },
+  {
+   "data": {
+    "mood": 3,
+    "junk_food": true,
+    "wake_time": "08:20",
+    "stretching": true
+   },
+   "score": 0.5,
+   "day_type": "Weekend",
+   "log_date": "2026-12-06",
+   "updated_at": "2026-12-08T07:41:59.346045+00:00",
+   "score_breakdown": [
+    {
+     "met": false,
+     "slot": 1,
+     "label": "Wake by 8:00",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Morning sunlight",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 2,
+     "label": "Stretching",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Deep breathing",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Meditation",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 4,
+     "label": "Trained",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Knees",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Terrace or mobility",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Face exercises",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Vocal training",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Protein goal",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Sugar or dairy free",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 8,
+     "label": "Book or podcast",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 9,
+     "label": "Focused 3h+",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 10,
+     "label": "Biggest win",
+     "points": 1.0
+    }
+   ]
+  },
+  {
+   "data": {
+    "gym": true,
+    "wake_time": "07:40",
+    "biggest_win": "Long walk",
+    "face_exercises": true,
+    "vocal_training": true,
+    "focus_other_hrs": 1
+   },
+   "score": 4.0,
+   "day_type": "Weekend",
+   "log_date": "2026-12-05",
+   "updated_at": "2026-12-08T07:41:59.361025+00:00",
+   "score_breakdown": [
+    {
+     "met": true,
+     "slot": 1,
+     "label": "Wake by 8:00",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Morning sunlight",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Stretching",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Deep breathing",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Meditation",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 4,
+     "label": "Trained",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Knees",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Terrace or mobility",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 6,
+     "label": "Face exercises",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 6,
+     "label": "Vocal training",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Protein goal",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Sugar or dairy free",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 8,
+     "label": "Book or podcast",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 9,
+     "label": "Focused 3h+",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 10,
+     "label": "Biggest win",
+     "points": 1.0
+    }
+   ]
+  },
+  {
+   "data": {
+    "football": true,
+    "wake_time": "06:30",
+    "biggest_win": "Site visit went well",
+    "book_reading": true
+   },
+   "score": 4.0,
+   "day_type": "Field Day",
+   "log_date": "2026-12-03",
+   "updated_at": "2026-12-08T07:41:59.371674+00:00",
+   "score_breakdown": [
+    {
+     "met": true,
+     "slot": 1,
+     "label": "Wake by 8:00",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Morning sunlight",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Stretching",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Deep breathing",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Meditation",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 4,
+     "label": "Trained",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Knees",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Terrace or mobility",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Face exercises",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Vocal training",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Protein goal",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Sugar or dairy free",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 8,
+     "label": "Book or podcast",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 9,
+     "label": "Focused 3h+",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 10,
+     "label": "Biggest win",
+     "points": 1.0
+    }
+   ]
+  },
+  {
+   "data": {
+    "wake_time": "06:55",
+    "stretching": true,
+    "biggest_win": "Fixed the flaky build",
+    "book_reading": true,
+    "focus_fde_hrs": 4,
+    "terrace_workout": true,
+    "morning_sunlight": true
+   },
+   "score": 5.5,
+   "day_type": "WFH",
+   "log_date": "2026-12-02",
+   "updated_at": "2026-12-08T07:41:59.388345+00:00",
+   "score_breakdown": [
+    {
+     "met": true,
+     "slot": 1,
+     "label": "Wake by 8:00",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 2,
+     "label": "Morning sunlight",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 2,
+     "label": "Stretching",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Deep breathing",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Meditation",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 4,
+     "label": "Trained",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Knees",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 5,
+     "label": "Terrace or mobility",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Face exercises",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Vocal training",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Protein goal",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Sugar or dairy free",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 8,
+     "label": "Book or podcast",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 9,
+     "label": "Focused 3h+",
+     "points": 1.0
+    },
+    {
+     "met": true,
+     "slot": 10,
+     "label": "Biggest win",
+     "points": 1.0
+    }
+   ]
+  },
+  {
+   "data": {
+    "wake_time": "07:10",
+    "meditation": true,
+    "focus_fde_hrs": 2
+   },
+   "score": 1.5,
+   "day_type": "WFH",
+   "log_date": "2026-12-01",
+   "updated_at": "2026-12-08T07:41:59.396113+00:00",
+   "score_breakdown": [
+    {
+     "met": true,
+     "slot": 1,
+     "label": "Wake by 8:00",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Morning sunlight",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 2,
+     "label": "Stretching",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 3,
+     "label": "Deep breathing",
+     "points": 0.5
+    },
+    {
+     "met": true,
+     "slot": 3,
+     "label": "Meditation",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 4,
+     "label": "Trained",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Knees",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 5,
+     "label": "Terrace or mobility",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Face exercises",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 6,
+     "label": "Vocal training",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Protein goal",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 7,
+     "label": "Sugar or dairy free",
+     "points": 0.5
+    },
+    {
+     "met": false,
+     "slot": 8,
+     "label": "Book or podcast",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 9,
+     "label": "Focused 3h+",
+     "points": 1.0
+    },
+    {
+     "met": false,
+     "slot": 10,
+     "label": "Biggest win",
+     "points": 1.0
+    }
+   ]
+  }
+ ]
+}
