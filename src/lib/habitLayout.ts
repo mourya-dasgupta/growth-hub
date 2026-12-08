@@ -1,13 +1,17 @@
-// The owner's December 2026 layout (DECISIONS.md, "Leaner Today"): fewer habits,
-// renamed sections, no "More" group. Applied once per account by the app itself,
-// through the same column grants Settings uses: labels, sections, order, units,
-// show_when, archive, and two new habits. Keys never change (CLAUDE.md rule 4),
-// day data is never touched, and everything is undoable in Settings.
+// The owner's December 2026 layout changes (DECISIONS.md 42 and 46): fewer habits,
+// renamed sections, no "More" group. Each step is applied once per account by the
+// app itself, through the same column grants Settings uses: labels, sections,
+// order, units, show_when, archive, and new habits. Keys never change (CLAUDE.md
+// rule 4), day data is never touched, and every step can be undone (unarchive,
+// rename). Each step's last insert is its marker: once that habit exists, the
+// step is done.
 import type { Habit } from '../types';
 import type { HabitPatch, NewHabit } from './api';
 
-/** Exists once the layout has been applied; keys can't be deleted, so it's permanent. */
+/** Exists once the first step has been applied; keys can't be deleted, so it's permanent. */
 export const LAYOUT_MARKER_KEY = 'hiit';
+/** Exists once the second step has been applied. */
+export const LAYOUT_B_MARKER_KEY = 'quads';
 
 export interface LayoutPlan {
   updates: { id: string; key: string; patch: HabitPatch }[];
@@ -126,3 +130,56 @@ export function planHabitLayout(habits: Habit[]): LayoutPlan | null {
   });
   return { updates, inserts };
 }
+
+// ---- Second step (8 Dec 2026, later): drop Nap, Workout and Other hours; bring back
+// Productivity (Evening) and Post-meal walk (Nutrition); add Core and Quads to Training.
+
+const ARCHIVE_B = ['nap', 'workout_min', 'focus_other_hrs'];
+const RESTORE_B: Record<string, { section: string; sort_order: number }> = {
+  productivity_rating: { section: 'Evening', sort_order: 625 }, // after Stress
+  post_meal_walk: { section: 'Nutrition', sort_order: 407 }, // with the good ticks, before Caffeine
+};
+const NEW_TRAININGS = ['core', 'quads'];
+
+export function planHabitLayoutB(habits: Habit[]): LayoutPlan | null {
+  const keys = new Set(habits.map((h) => h.key));
+  if (keys.has(LAYOUT_B_MARKER_KEY)) return null;
+  if (!keys.has(LAYOUT_MARKER_KEY)) return null; // the first step comes first
+
+  const updates: LayoutPlan['updates'] = [];
+  for (const h of habits) {
+    const patch: HabitPatch = {};
+    if (ARCHIVE_B.includes(h.key) && !h.archived) patch.archived = true;
+    const restore = RESTORE_B[h.key];
+    if (restore) {
+      if (h.archived) patch.archived = false;
+      if (h.placement !== 'daily') patch.placement = 'daily';
+      if (h.section !== restore.section) patch.section = restore.section;
+      if (h.sort_order !== restore.sort_order) patch.sort_order = restore.sort_order;
+    }
+    // Core and Quads are trainings too, so they reveal "Worked on".
+    if (h.key === 'muscle_focus' && h.show_when) {
+      const missing = NEW_TRAININGS.filter((k) => !h.show_when!.includes(k));
+      if (missing.length) patch.show_when = [...h.show_when, ...missing];
+    }
+    if (Object.keys(patch).length > 0) updates.push({ id: h.id, key: h.key, patch });
+  }
+
+  const inserts: NewHabit[] = [];
+  const training = (key: string, label: string, sort_order: number): NewHabit => ({
+    key,
+    label,
+    section: 'Training',
+    input_type: 'check',
+    placement: 'daily',
+    sort_order,
+    polarity: 'good',
+  });
+  if (!keys.has('core')) inserts.push(training('core', 'Core', 236));
+  // Last, so the marker only exists once everything above has been saved.
+  inserts.push(training(LAYOUT_B_MARKER_KEY, 'Quads', 237));
+  return { updates, inserts };
+}
+
+/** Every layout step, oldest first. The app applies each missing one in turn. */
+export const LAYOUT_STEPS: ((habits: Habit[]) => LayoutPlan | null)[] = [planHabitLayout, planHabitLayoutB];

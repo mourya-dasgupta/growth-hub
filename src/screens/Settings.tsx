@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, ChevronDown, ChevronUp } from 'lucide-react';
+import { Archive, ChevronDown, ChevronUp } from 'lucide-react';
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import type { Habit, InputType, Polarity } from '../types';
 import { groupSections, reorder } from '../lib/habits';
@@ -65,13 +65,16 @@ function themeVars(section: string): CSSProperties {
   return { '--hue': t.hue, '--hue-2': t.hue2 } as CSSProperties;
 }
 
+/**
+ * Only the habits Today uses. Archived habits are not listed (the owner asked for no
+ * unused options here, Dec 2026); their data is kept, and Claude can bring one back.
+ */
 function HabitsEditor({ habits }: { habits: Habit[] }) {
   const active = groupSections(habits.filter((h) => !h.archived));
-  const archived = habits.filter((h) => h.archived).sort((a, b) => a.label.localeCompare(b.label));
   return (
     <section className="set-card" aria-labelledby="habits-h">
       <h2 id="habits-h">Habits</h2>
-      <p className="note">Tap a name to rename it. Saved data stays attached.</p>
+      <p className="note">Tap a name to rename it. Archiving hides a habit from Today and keeps its data.</p>
       {active.map((sec) => (
         <div className="set-group" key={sec.name} style={themeVars(sec.name)}>
           <h3>
@@ -83,30 +86,6 @@ function HabitsEditor({ habits }: { habits: Habit[] }) {
           ))}
         </div>
       ))}
-      {archived.length > 0 && (
-        <div className="set-group">
-          <h3>Archived</h3>
-          {archived.map((h) => (
-            <div className="habit-row" key={h.id}>
-              <span className="habit-name">
-                {h.label}
-                <span className="kind">
-                  {h.section} · {TYPE_LABEL[h.input_type]}
-                </span>
-              </span>
-              <button
-                type="button"
-                className="icon-btn press"
-                aria-label={`Unarchive ${h.label}`}
-                title="Unarchive"
-                onClick={() => void getStore().updateHabit(h.id, { archived: false })}
-              >
-                <ArchiveRestore size={18} />
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
     </section>
   );
 }
@@ -191,7 +170,11 @@ function HabitRow({ habit, section, first, last }: { habit: Habit; section: Habi
           disabled={busy}
           aria-label={`Archive ${habit.label}`}
           title="Archive"
-          onClick={() => void run(() => store.updateHabit(habit.id, { archived: true }))}
+          onClick={() => {
+            // Archived habits aren't listed any more, so a stray tap shouldn't hide one.
+            if (!window.confirm(`Archive “${habit.label}”? It disappears from Today; its data is kept.`)) return;
+            void run(() => store.updateHabit(habit.id, { archived: true }));
+          }}
         >
           <Archive size={18} />
         </button>

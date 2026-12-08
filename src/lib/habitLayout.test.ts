@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import starter from '../../scripts/fixtures/screenshot-data.json';
 import type { Habit } from '../types';
 import { groupSections } from './habits';
-import { LAYOUT_MARKER_KEY, planHabitLayout } from './habitLayout';
+import { LAYOUT_B_MARKER_KEY, LAYOUT_MARKER_KEY, LAYOUT_STEPS, planHabitLayout, planHabitLayoutB, type LayoutPlan } from './habitLayout';
 
 // The 56 starter habits exactly as the migration's seed_starter creates them.
 const SEED = starter.habits as unknown as Habit[];
@@ -11,8 +11,7 @@ const GRANTED = new Set([
   'label', 'section', 'placement', 'sort_order', 'archived', 'options', 'unit', 'step', 'min_value', 'max_value', 'show_when', 'polarity',
 ]);
 
-function apply(habits: Habit[]): Habit[] {
-  const plan = planHabitLayout(habits)!;
+function apply(habits: Habit[], plan: LayoutPlan = planHabitLayout(habits)!): Habit[] {
   let out = habits.map((h) => {
     const u = plan.updates.find((x) => x.id === h.id);
     return u ? { ...h, ...u.patch } : h;
@@ -20,7 +19,7 @@ function apply(habits: Habit[]): Habit[] {
   out = [
     ...out,
     ...plan.inserts.map((n, i) => ({
-      id: `new${i}`, options: null, unit: null, step: null, min_value: null, max_value: null, show_when: null, archived: false, ...n,
+      id: `new-${n.key}-${i}`, options: null, unit: null, step: null, min_value: null, max_value: null, show_when: null, archived: false, ...n,
     } as Habit)),
   ];
   return out;
@@ -97,5 +96,45 @@ describe('the December 2026 layout', () => {
 
   it('leaves accounts that never had the starter set alone', () => {
     expect(planHabitLayout(SEED.filter((h) => h.key !== 'morning_sunlight'))).toBeNull();
+  });
+});
+
+describe('the second December 2026 step', () => {
+  const afterA = apply(SEED);
+  const afterB = apply(afterA, planHabitLayoutB(afterA)!);
+
+  it('waits for the first step', () => {
+    expect(planHabitLayoutB(SEED)).toBeNull();
+  });
+
+  it('drops Nap, Workout and Other; brings back Productivity and Post-meal walk; adds Core and Quads', () => {
+    expect(labels(afterB, 'Training')).toEqual([
+      'Gym', 'Run', 'Football', 'Terrace workout', 'HIIT', 'Core', 'Quads', 'Face exercises', 'Vocal training', 'Worked on', 'Distance',
+    ]);
+    expect(labels(afterB, 'Nutrition')).toEqual([
+      'Protein goal', 'Veg day', 'Sugar free', 'Dairy free', 'Post-meal walk', 'Caffeine', 'Junk food', 'Alcohol',
+      'Breakfast', 'Breakfast note', 'Lunch', 'Lunch note', 'Dinner', 'Dinner note', 'Water',
+    ]);
+    expect(labels(afterB, 'Productivity')).toEqual([
+      'FDE', 'HexaHang', 'HH Socials', 'Social media', 'Coding', 'Book reading', 'Podcast', 'Personal post', 'Business post',
+    ]);
+    expect(labels(afterB, 'Evening')).toEqual(['Mood', 'Energy', 'Stress', 'Productivity', 'Steps', 'Biggest win']);
+    expect(labels(afterB, 'Morning')).toEqual(labels(afterA, 'Morning'));
+  });
+
+  it('leaves eleven habits archived and lets Core and Quads reveal "Worked on"', () => {
+    expect(afterB.filter((h) => h.archived).map((h) => h.key).sort()).toEqual([
+      'biggest_challenge', 'energise_drill', 'focus_other_hrs', 'focus_rating', 'indoor_sport', 'mobility', 'music', 'nap',
+      'startup_stories', 'vitamins', 'workout_min',
+    ]);
+    expect(afterB.find((h) => h.key === 'muscle_focus')!.show_when).toEqual(expect.arrayContaining(['hiit', 'core', 'quads']));
+  });
+
+  it('ends with its marker, uses only granted columns, and runs once', () => {
+    const plan = planHabitLayoutB(afterA)!;
+    expect(plan.inserts.at(-1)!.key).toBe(LAYOUT_B_MARKER_KEY);
+    for (const u of plan.updates) for (const col of Object.keys(u.patch)) expect(GRANTED.has(col)).toBe(true);
+    expect(planHabitLayoutB(afterB)).toBeNull();
+    expect(LAYOUT_STEPS.map((step) => step(afterB))).toEqual([null, null]);
   });
 });

@@ -31,6 +31,13 @@ def test_layout_edits_are_allowed_and_keep_scores(s):
 
     assert s.val(A, "select count(*) from public.habits where placement = 'more'") == 0
     assert s.val(A, "select count(*) from public.habits where archived") == 10
+
+    # The second step: archive three, bring two back.
+    s.rows(A, "update public.habits set archived = true where key in ('nap', 'workout_min', 'focus_other_hrs')")
+    s.rows(A, "update public.habits set archived = false, sort_order = 625 where key = 'productivity_rating'")
+    s.rows(A, "update public.habits set archived = false, sort_order = 407 where key = 'post_meal_walk'")
+    assert s.val(A, "select count(*) from public.habits where archived") == 11
+    assert s.val(A, "select archived from public.habits where key = 'productivity_rating'") is False
     # Archived values stay in the day; new habits save but don't score.
     result, data = put(s, day, "hiit", True)
     assert data["vitamins"] is True and data["hiit"] is True

@@ -109,6 +109,9 @@ describe('tidying habits to the December 2026 layout', () => {
     expect(visible.some((h) => h.label === 'HH Socials')).toBe(true);
     expect(visible.some((h) => h.placement === 'more')).toBe(false);
     expect(new Set(visible.map((h) => h.section))).toEqual(new Set(['Morning', 'Training', 'Nutrition', 'Productivity', 'Evening']));
+    // Both steps ran: Core and Quads are in, Nap is out.
+    expect(visible.map((h) => h.key)).toEqual(expect.arrayContaining(['core', 'quads', 'productivity_rating', 'post_meal_walk']));
+    expect(visible.some((h) => h.key === 'nap')).toBe(false);
     expect(store.state.otherErrors).toEqual([]);
     const calls = vi.mocked(api.updateHabit).mock.calls.length;
     await store.refresh();

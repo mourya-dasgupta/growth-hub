@@ -4,6 +4,12 @@ Newest first. Each entry says what was decided, why, and how to undo it. Dates a
 
 **Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
 
+## 8 Dec 2026: second round of habit changes (owner's request)
+
+46. **A second one-time step, applied by the app like the first** (`planHabitLayoutB` in `src/lib/habitLayout.ts`; adding Quads marks it done). It archives Nap, Workout (min) and Other (hrs); brings back the Productivity rating (Evening, after Stress) and Post-meal walk (Nutrition, with the good ticks); and adds **Core** and **Quads** as Training ticks, which also reveal "Worked on". How the request was read: "today's workout" is the Workout (min) box that appears when a training is ticked (not Terrace workout, which the owner had just asked to keep); "post-meal work" is Post-meal walk; "productivity" in Evening is the existing 1–5 Productivity rating. *Undo:* ask Claude to unarchive or archive.
+47. **Settings lists only the habits Today uses.** The owner asked to clear the options the app doesn't use, so the Archived list is gone. Archived habits stay in the database with their data, and Claude can bring one back. Archiving now asks for confirmation, since nothing on screen can undo it. *Undo:* the git history of `HabitsEditor` in `src/screens/Settings.tsx`.
+48. **Scoring is still unchanged, so check this:** "Focused 3h+" now in practice counts FDE + HexaHang only (Other is archived, and HH Socials isn't in the rule); Core, Quads, Post-meal walk and the Productivity rating don't score. The owner will decide points separately.
+
 ## 8 Dec 2026: a leaner, more colourful Today (owner's request)
 
 The owner asked, after first use: dark only; more colour and a 2026 "premium" feel; no "open:" line; no points on chips; one tap for times; a trendier rating; a tidier habit list; no "More". These override SPEC.md where they differ.
