@@ -16,7 +16,7 @@ Read this, then SPEC.md, then build.
 ## Rules
 
 1. **Never commit personal data or secrets.** No Supabase secret or service-role key, no database password, no exported logs, no screenshots of real data. `config/supabase.public.json` (project URL and publishable key) is the only config, and it is public by design. If GitHub push protection flags it anyway, move the values to repository variables and record that in DECISIONS.md.
-2. **Never run SQL against the live project.** This repo has no credentials for it, on purpose. A schema change means a new file `supabase/migrations/000N_<what>.sql`, tests for it in `supabase/tests`, and a line at the top of DECISIONS.md: "Needs applying: 000N_<what>.sql". Never edit a migration that has been applied.
+2. **Never run SQL against the live project**, not even to read, and not even if a Supabase connector is available in your session. It holds the owner's real data, and this repo has no credentials for it, on purpose. A schema change means a new file `supabase/migrations/000N_<what>.sql`, tests for it in `supabase/tests`, and a line at the top of DECISIONS.md: "Needs applying: 000N_<what>.sql". Never edit a migration that has been applied.
 3. **The score comes only from Postgres.** Show `score` and `score_breakdown` from the server's row. No score arithmetic in TypeScript.
 4. **Keys are permanent; labels are free.** Never change a habit key in code or data.
 5. **A suggested value is never saved until the owner taps it.**
