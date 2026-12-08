@@ -158,12 +158,12 @@ button:disabled { cursor: default; opacity: 0.35; }
 .set-section { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .set-section > h2 { margin: 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
 .set-group h3 { margin: 10px 0 4px; font-size: 15px; }
-.habit-row { display: flex; align-items: center; gap: 6px; min-height: 52px; border-bottom: 1px solid var(--line); flex-wrap: wrap; padding: 4px 0; }
+.habit-row { display: flex; align-items: center; gap: 6px; min-height: 52px; border-bottom: 1px solid var(--line); padding: 4px 0; }
 .habit-row:last-child { border-bottom: 0; }
-.habit-name { flex: 1 1 8em; min-width: 0; background: none; border: 0; text-align: left; font-size: 16px; padding: 8px 0; min-height: var(--tap); overflow-wrap: anywhere; }
+.habit-name { flex: 1 1 auto; min-width: 0; background: none; border: 0; text-align: left; font-size: 16px; padding: 8px 0; min-height: var(--tap); overflow-wrap: anywhere; }
 .habit-name .faint { font-size: 12px; display: block; }
-.habit-actions { display: flex; gap: 4px; align-items: center; }
-.icon-btn { width: 40px; height: var(--tap); border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.habit-actions { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+.icon-btn { width: 38px; height: var(--tap); border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
 .switch { min-height: var(--tap); padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; white-space: nowrap; }
 .switch.more { color: var(--text-dim); }
 .rule-slot { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); align-items: baseline; }

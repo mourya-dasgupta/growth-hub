@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { localDate } from './lib/dates';
+import { useUpdateChip } from './lib/pwa';
 import { getStore, useApp } from './lib/store';
 import { Today } from './screens/Today';
 import { History } from './screens/History';
@@ -24,8 +25,9 @@ function useToday(): string {
   return today;
 }
 
-export function App({ updateChip }: { updateChip?: ReactNode }) {
+export function App() {
   const s = useApp();
+  const updateChip = useUpdateChip();
   const today = useToday();
   const [tab, setTab] = useState<Tab>('today');
   const [date, setDate] = useState(today);
@@ -79,7 +81,7 @@ export function App({ updateChip }: { updateChip?: ReactNode }) {
             }}
           />
         )}
-        {tab === 'settings' && <Settings today={today} />}
+        {tab === 'settings' && <Settings today={today} updateChip={updateChip} />}
       </div>
       <nav className="tabbar" aria-label="Main">
         <div className="tabbar-inner">

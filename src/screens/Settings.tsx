@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { getStore, useApp } from '../lib/store';
 import { versionLine } from '../lib/version';
 
-export function Settings({ today }: { today: string }) {
+export function Settings({ today, updateChip }: { today: string; updateChip?: ReactNode }) {
   const s = useApp();
   void today;
   return (
@@ -23,6 +24,7 @@ export function Settings({ today }: { today: string }) {
           Sign out
         </button>
       </section>
+      {updateChip && <div style={{ textAlign: 'center', paddingTop: 16 }}>{updateChip}</div>}
       <p className="footer">{versionLine()}</p>
     </>
   );

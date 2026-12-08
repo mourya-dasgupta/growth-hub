@@ -97,7 +97,7 @@ export function Today({
         </div>
         <div className="day-row">
           <span className={`rel ${relClass}`}>{relText ? `● ${relText}` : ' '}</span>
-          <span style={{ display: 'flex', gap: 6 }}>
+          <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             {extraChip}
             <SyncChip />
           </span>
