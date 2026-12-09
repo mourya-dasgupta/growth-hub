@@ -6,11 +6,11 @@ import { fakeApi } from '../test/fakeApi';
 import { HABITS, RULES } from '../test/fixtures';
 import { Settings } from './Settings';
 
-function setup() {
+function setup(rules = RULES) {
   localStorage.clear();
   const api = fakeApi();
   const store = new Store(api, localStorage);
-  store.hydrate({ userId: 'u1', email: 'owner@example.test', habits: HABITS, rules: RULES, days: {}, knownFrom: null });
+  store.hydrate({ userId: 'u1', email: 'owner@example.test', habits: HABITS, rules, days: {}, knownFrom: null });
   setStore(store);
   render(<Settings today="2026-12-08" />);
   return { api };
@@ -47,5 +47,26 @@ describe('Settings', () => {
     expect(within(scoring).getByText('Gym, Running or football ticked')).toBeInTheDocument();
     expect(within(scoring).getByText('“Knees” chosen in Worked on')).toBeInTheDocument();
     expect(within(scoring).getByText(/Don’t score:/).parentElement).toHaveTextContent('Slept at');
+  });
+
+  it('shows rules saved to start later, so a change can be checked before it begins', () => {
+    const retired = RULES.map((r) => ({ ...r, effective_to: '2026-12-14' }));
+    const next = [
+      { ...RULES[0]!, id: 'n1', label: 'Asleep by 23:30', points: 0.5, kind: 'bedtime_lte' as const, habit_keys: ['sleep_time'], at_or_before: '23:30:00', effective_from: '2026-12-15' },
+      { ...RULES[0]!, id: 'n2', label: 'Wake by 6:30', points: 0.5, habit_keys: ['wake_time'], at_or_before: '06:30:00', effective_from: '2026-12-15' },
+    ];
+    setup([...retired, ...next]);
+    expect(screen.getByRole('heading', { name: 'From Tue 15 Dec' })).toBeInTheDocument();
+    const now = screen.getByRole('list', { name: 'Scoring now' });
+    expect(within(now).getByText('Wake by 8:00')).toBeInTheDocument();
+    const later = screen.getByRole('list', { name: 'Scoring from 15 Dec' });
+    expect(within(later).getByText('Slept at 23:30 or earlier (after midnight counts as late)')).toBeInTheDocument();
+    expect(within(later).getByText('Woke at 06:30 or earlier')).toBeInTheDocument();
+    expect(within(later).queryByText('Wake by 8:00')).not.toBeInTheDocument();
+  });
+
+  it('shows no "From" list when nothing is scheduled', () => {
+    setup();
+    expect(screen.queryByRole('heading', { name: /^From / })).not.toBeInTheDocument();
   });
 });

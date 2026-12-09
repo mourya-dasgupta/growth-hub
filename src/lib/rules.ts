@@ -28,6 +28,8 @@ export function describeRule(rule: ScoreRule, habits: Habit[]): string {
       return `${either(n)} ticked`;
     case 'time_lte':
       return `${either(n)} ${clock(rule.at_or_before)} or earlier`;
+    case 'bedtime_lte':
+      return `${either(n)} ${clock(rule.at_or_before)} or earlier (after midnight counts as late)`;
     case 'text_present':
       return `${either(n)} written`;
     case 'option_selected':

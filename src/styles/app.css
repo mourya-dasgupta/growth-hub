@@ -311,3 +311,4 @@ button:disabled { cursor: default; opacity: 0.35; }
 .pills button { position: relative; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 550; color: var(--text-dim); }
 .pills button::after { content: ''; position: absolute; inset: -2px 0; }
 .pills button[aria-pressed='true'] { background: var(--grad-score); color: var(--ink); border-color: transparent; font-weight: 650; }
+.rules-from { margin: 6px 2px 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }

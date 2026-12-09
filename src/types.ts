@@ -32,7 +32,7 @@ export interface ScoreRule {
   meter_slot: number;
   label: string;
   points: number;
-  kind: 'any_true' | 'sum_gte' | 'time_lte' | 'text_present' | 'option_selected';
+  kind: 'any_true' | 'sum_gte' | 'time_lte' | 'bedtime_lte' | 'text_present' | 'option_selected';
   habit_keys: string[];
   threshold: number | null;
   at_or_before: string | null;

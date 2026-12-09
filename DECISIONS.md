@@ -2,7 +2,30 @@
 
 Newest first. Each entry says what was decided, why, and how to undo it. Dates and times are IST.
 
-**Needs applying:** nothing. (`0001_core.sql` is applied during setup.)
+**Needs applying:** `0002_bedtime_rule_and_revised_scoring.sql`, before 15 Dec 2026 (decision 50). (`0001_core.sql` was applied during setup.)
+
+## 9 Dec 2026: the revised score, from 15 Dec 2026 (the owner's choices)
+
+50. **The score from 15 Dec 2026**, agreed with the owner over three messages. Each line is one meter segment:
+
+    | # | Points | Earned when |
+    |---|---|---|
+    | 1 | ½ + ½ | Asleep by 23:30 · Wake by 6:30 |
+    | 2 | ½ + ½ | Sunlight · Bed stretching |
+    | 3 | 1 | Gym |
+    | 4 | 1 | Cardio: Run, HIIT, Football or Terrace workout |
+    | 5 | 1 | Core or Quads |
+    | 6 | ½ + ½ | Face exercises · Vocal training |
+    | 7 | ½ + ½ | Protein goal · Sugar free or Dairy free |
+    | 8 | 1 | Book reading or Podcast |
+    | 9 | 1 | FDE + HexaHang add up to 4 hrs or more (HH Socials doesn't count) |
+    | 10 | 1 | Biggest win written |
+
+    No longer scored from then: Meditation and Deep breathing ("remove points for mind for now"), Knees, Mobility and Other hours. Days up to 14 Dec keep the score they earned. Ratings, bad habits and the other trackers stay unscored on purpose: ratings record feelings, not actions, and the database can only add points, so a point for *not* ticking junk food would reward blank days. *Undo:* a later dated change through `revise_rule`, or a 0003 migration.
+51. **A new rule kind, `bedtime_lte`,** for "Asleep by". The day turns at noon, so 00:30 is later than 23:30, where an ordinary time comparison would call it earlier; 23:30 itself counts. A "bedtime" between noon and the cutoff (say 13:00) counts as early, which no real bedtime will hit.
+52. **`apply_scoring_v2(user)` makes the change:** it retires every rule in force on 14 Dec, adds the 14 new rules from 15 Dec, and re-scores any day already logged from the 15th. Applying 0002 runs it for every existing account (only the owner's), and running the file again changes nothing. Clients can't call it. **If the owner's account is ever re-created**, sign-in seeds the starter rules again; run `select public.apply_scoring_v2('<new user id>');` once afterwards (and the app re-applies its habit tidy by itself).
+53. **`prepare_v1_import` is fixed for this:** it now re-dates the focus rule that is in force on the cutover date rather than the current one. Without the fix, importing v1 history after this change would have given v1 days two slot-9 rules (a possible 11/10). Tested: v1 days still score the v1 way.
+54. **Settings → Scoring also lists rules saved to start later** ("From Tue 15 Dec"), so the change can be checked as soon as 0002 is applied, before it takes effect.
 
 ## 8 Dec 2026: Settings explains the scoring
 

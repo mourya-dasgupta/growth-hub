@@ -1,6 +1,7 @@
 import { Archive, ChevronDown, ChevronUp } from 'lucide-react';
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
-import type { Habit, InputType, Polarity } from '../types';
+import type { Habit, InputType, Polarity, ScoreRule } from '../types';
+import { shortDate, weekday } from '../lib/dates';
 import { groupSections, reorder } from '../lib/habits';
 import { formatPoints, rulesOn } from '../lib/meter';
 import { ADDABLE_TYPES, buildHabit, EMPTY_FORM, type HabitForm } from '../lib/newHabit';
@@ -356,42 +357,59 @@ function AddHabit({ habits }: { habits: Habit[] }) {
 
 function Scoring({ today }: { today: string }) {
   const s = useApp();
-  const rules = rulesOn(s.rules, today).sort((a, b) => a.meter_slot - b.meter_slot || a.label.localeCompare(b.label));
-  const slots = [...new Set(rules.map((r) => r.meter_slot))];
+  const rules = rulesOn(s.rules, today);
   const unscored = unscoredHabits(s.habits, rules);
+  // Rules already saved to start on a later date, so a change can be checked before it begins.
+  const next = s.rules.map((r) => r.effective_from).filter((d) => d > today).sort()[0];
   return (
     <section className="set-card" aria-labelledby="scoring-h">
       <h2 id="scoring-h">Scoring</h2>
       <p className="note">The day’s score out of 10, worked out by the database. Each number is one segment of the meter.</p>
-      <ol className="rules">
-        {slots.map((slot) => (
-          <li className="rule-slot" key={slot}>
-            <span className="n mono">{slot}</span>
-            <span className="rule-list">
-              {rules
-                .filter((r) => r.meter_slot === slot)
-                .map((r) => (
-                  <span className="rule" key={r.id}>
-                    <span className="rule-head">
-                      <span className="rule-label">{r.label}</span>
-                      <span className="rule-pts mono">{formatPoints(r.points)}</span>
-                    </span>
-                    <span className="rule-desc">{describeRule(r, s.habits)}</span>
-                  </span>
-                ))}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <RuleList rules={rules} habits={s.habits} label="Scoring now" />
       {unscored.length > 0 && (
         <p className="note">
           <strong>Don’t score:</strong> {unscored.map((h) => h.label).join(', ')}.
         </p>
       )}
+      {next && (
+        <>
+          <h3 className="rules-from">
+            From {weekday(next).slice(0, 3)} {shortDate(next, today)}
+          </h3>
+          <RuleList rules={rulesOn(s.rules, next)} habits={s.habits} label={`Scoring from ${shortDate(next, today)}`} />
+        </>
+      )}
       <p className="note">
-        To change scoring, ask Claude — for example, ‘count HIIT as training from tomorrow’. Past days keep the score they
-        earned.
+        To change scoring, ask Claude — for example, ‘move the wake target to 6:00 from Monday’. Past days keep the score
+        they earned.
       </p>
     </section>
+  );
+}
+
+function RuleList({ rules, habits, label }: { rules: ScoreRule[]; habits: Habit[]; label: string }) {
+  const sorted = [...rules].sort((a, b) => a.meter_slot - b.meter_slot || a.label.localeCompare(b.label));
+  const slots = [...new Set(sorted.map((r) => r.meter_slot))];
+  return (
+    <ol className="rules" aria-label={label}>
+      {slots.map((slot) => (
+        <li className="rule-slot" key={slot}>
+          <span className="n mono">{slot}</span>
+          <span className="rule-list">
+            {sorted
+              .filter((r) => r.meter_slot === slot)
+              .map((r) => (
+                <span className="rule" key={r.id}>
+                  <span className="rule-head">
+                    <span className="rule-label">{r.label}</span>
+                    <span className="rule-pts mono">{formatPoints(r.points)}</span>
+                  </span>
+                  <span className="rule-desc">{describeRule(r, habits)}</span>
+                </span>
+              ))}
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }

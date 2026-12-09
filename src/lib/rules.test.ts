@@ -44,4 +44,11 @@ describe('describing the scoring rules', () => {
       'Mood', 'Energy', 'Stress', 'Productivity', 'Steps',
     ]);
   });
+
+  it('describes a bedtime rule, where after midnight is late', () => {
+    const bedtime: ScoreRule = {
+      ...RULES[0]!, id: 'bed', label: 'Asleep by 23:30', points: 0.5, kind: 'bedtime_lte', habit_keys: ['sleep_time'], at_or_before: '23:30:00',
+    };
+    expect(describeRule(bedtime, habits)).toBe('Slept at 23:30 or earlier (after midnight counts as late)');
+  });
 });

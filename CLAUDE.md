@@ -72,14 +72,14 @@ npm run build && node scripts/screenshots.mjs
 
 ## Changing scoring
 
-For Claude working with the Supabase connector and the owner, not for build sessions. Rules are versioned by date, so past days keep the score they earned. The ten slots should always add up to 10.
+For Claude working with the Supabase connector and the owner, not for build sessions. Rules are versioned by date, so past days keep the score they earned. The ten slots should always add up to 10. The rules in force from 15 Dec 2026 are in DECISIONS.md (decision 50).
 
 ```sql
 # ILLUSTRATION — DO NOT RUN
--- Move the wake target to 07:30 from 20 Dec 2026:
+-- Move the wake target to 06:00 from 20 Dec 2026:
 select public.revise_rule(
-  (select id from public.score_rules where label = 'Wake by 8:00' and effective_to is null),
-  '{"at_or_before": "07:30", "label": "Wake by 7:30"}',
+  (select id from public.score_rules where label = 'Wake by 6:30' and effective_to is null),
+  '{"at_or_before": "06:00", "label": "Wake by 6:00"}',
   date '2026-12-20');
 
 -- Retire a rule after 19 Dec 2026:
