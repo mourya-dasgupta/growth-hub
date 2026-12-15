@@ -2,7 +2,7 @@
 
 Newest first. Each entry says what was decided, why, and how to undo it. Dates and times are IST.
 
-**Needs applying:** `0002_bedtime_rule_and_revised_scoring.sql`, before 15 Dec 2026 (decision 50). (`0001_core.sql` was applied during setup.)
+**Needs applying:** nothing. `0002_bedtime_rule_and_revised_scoring.sql` was applied by the owner on 15 Dec 2026 (decision 50); `0001_core.sql` during setup.
 
 ## 9 Dec 2026: the revised score, from 15 Dec 2026 (the owner's choices)
 
